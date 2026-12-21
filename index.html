@@ -21,6 +21,8 @@
       <a href="#parameters">Parameters</a>
       <a href="#genesis">Genesis</a>
       <a href="#mine">Mine</a>
+      <a href="#wallet">Wallet</a>
+      <a href="#wallet">Wallet</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
       <a href="/explorer/">Explorer</a>
@@ -237,6 +239,97 @@ cmake --build build -j$(nproc)</code></pre>
     </div>
   </section>
 
+
+  <!-- ============ WALLET ============ -->
+  <section id="wallet" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Wallet</p>
+        <h2>Your wallet lives in your node.</h2>
+        <p class="section-lede">Eternal Bitcoin works the way Bitcoin did at the start:
+          one application is both your node and your wallet. There is no separate wallet
+          app to install and no account to register — you create a wallet inside
+          Eternal Bitcoin Core, mine to its address, and your coins are held by keys
+          on your own machine.</p>
+      </div>
+
+      <div class="param-cards">
+        <article class="param-card reveal">
+          <h3>Create a wallet</h3>
+          <p>One command creates a wallet inside your node. Then ask it for a receiving
+            address — EBTC addresses start with <code>ebtc1q…</code>.</p>
+        </article>
+        <article class="param-card reveal">
+          <h3>Check your balance</h3>
+          <p><code>getbalances</code> shows your spendable balance and your
+            <em>immature</em> balance — block rewards still waiting to mature.</p>
+        </article>
+        <article class="param-card reveal">
+          <h3>Rewards mature in 100 blocks</h3>
+          <p>A 50&nbsp;EBTC block reward cannot be spent right away. After 100 more
+            blocks it matures and becomes spendable, exactly like early Bitcoin.</p>
+        </article>
+        <article class="param-card reveal">
+          <h3>No seed phrase</h3>
+          <p>There is no 12-word seed phrase. Your keys live in the wallet file inside
+            your node's data directory — that file <em>is</em> your wallet.</p>
+        </article>
+      </div>
+
+      <div class="code-block reveal">
+        <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
+        <pre><code># create a wallet and get your ebtc1q address
+./eternalbitcoin-cli createwallet miner
+./eternalbitcoin-cli -rpcwallet=miner getnewaddress
+
+# check your balance (spendable + immature rewards)
+./eternalbitcoin-cli -rpcwallet=miner getbalances
+
+# back up the wallet file — keep the copy somewhere safe and offline
+./eternalbitcoin-cli -rpcwallet=miner backupwallet /path/to/miner-backup.dat</code></pre>
+      </div>
+
+      <p class="callout reveal"><strong>Back up your wallet file.</strong> If the wallet
+        file is lost, the EBTC in it is lost forever — nobody can recover it for you.
+        Keep an offline backup, and never share your wallet file or private keys with
+        anyone. Whoever holds them controls the coins.</p>
+
+      <div class="section-head reveal">
+        <h3>Moving or importing a wallet</h3>
+        <p class="section-lede">Two ways to bring a wallet to another node:</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3>Copy the wallet file</h3>
+            <p>Copy the wallet file from the old node's data directory into the new
+              node's data directory, then load it. All addresses and balances come with it.</p>
+            <div class="code-block">
+              <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
+              <pre><code>./eternalbitcoin-cli loadwallet miner</code></pre>
+            </div>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3>Import a single private key</h3>
+            <p>For one address: export its private key from the old wallet with
+              <code>dumpprivkey</code>, then import it into the new wallet.
+              Do this only on your own machines — never paste a private key into
+              a website or chat.</p>
+            <div class="code-block">
+              <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
+              <pre><code>./eternalbitcoin-cli -rpcwallet=miner dumpprivkey &lt;your-ebtc1q-address&gt;
+./eternalbitcoin-cli -rpcwallet=miner importprivkey &lt;private-key&gt;</code></pre>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <!-- ============ ROADMAP ============ -->
   <section id="roadmap" class="section section-alt">
     <div class="container">
@@ -345,6 +438,28 @@ cmake --build build -j$(nproc)</code></pre>
             <code>-addnode=15.134.184.136:19333</code>, and you are on the public chain,
             which starts from the genesis block on the seed. A snapshot block explorer and
             downloadable releases are live too; a live explorer is next.</p></div>
+        </div>
+
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">Which wallet do I use for EBTC?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>The wallet built into your node. Create one with
+            <code>createwallet</code>, get an <code>ebtc1q…</code> address with
+            <code>getnewaddress</code>, and check your balance with <code>getbalances</code>.
+            Block rewards show as <em>immature</em> until 100 blocks have passed, then they
+            become spendable.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">Is there a seed phrase?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>No. Like early Bitcoin Core, your keys live in the
+            wallet file inside your node's data directory. Back that file up offline —
+            if it is lost, the coins are lost, and nobody can recover them.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">Can I import my wallet on another computer?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>Yes. Copy the wallet file into the new node's data
+            directory and run <code>loadwallet</code>, or import a single address with
+            <code>importprivkey</code>. Never share your wallet file or private keys —
+            whoever holds them controls the EBTC.</p></div>
         </div>
       </div>
     </div>
