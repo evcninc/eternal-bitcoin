@@ -1,10 +1,9 @@
 #!/bin/bash
 set -e
 cd ~
-if [ ! -d ebtc-explorer ]; then
-  curl -L -o ebtc-explorer.tar.gz https://raw.githubusercontent.com/evcninc/eternal-bitcoin/main/explorer-live/eternal-bitcoin-explorer.tar.gz
-  mkdir -p ebtc-explorer && tar xzf ebtc-explorer.tar.gz -C ebtc-explorer
-fi
+curl -L -o ebtc-explorer.tar.gz https://raw.githubusercontent.com/evcninc/eternal-bitcoin/main/explorer-live/eternal-bitcoin-explorer.tar.gz
+mkdir -p ebtc-explorer
+tar xzf ebtc-explorer.tar.gz -C ebtc-explorer
 DATADIR=$(dirname "$(find ~ -name .cookie 2>/dev/null | head -1)")
 echo "Node datadir: $DATADIR"
 sudo tee /etc/systemd/system/eternalbitcoin-explorer.service >/dev/null <<EOF
