@@ -1,412 +1,412 @@
 {
- "snapshotAt": 1797835111,
- "snapshotHeight": 3,
- "stats": {
-  "chain": "main",
-  "height": 3,
-  "bestBlockHash": "0000e84c284b8fc62ad59997608ef12a90e020d350c9ab5580228f10b09f696a",
-  "difficulty": 1.52587890625e-05,
-  "bits": "1f00ffff",
-  "blockReward": 50.0,
-  "issuedSupply": 200.0,
-  "utxoSupply": 150.0,
-  "utxoCount": 3,
-  "maxSupply": 21000000,
-  "halvingInterval": 210000,
-  "nextHalvingHeight": 210000,
-  "mempoolTxs": 0,
-  "genesisHash": "00000dde823948413e75167072955943b844702a3417e2cf3bc9fb253e15d663",
-  "genesisMessage": "Eternal Bitcoin 21/12/2026 - A new genesis, built to last forever"
- },
- "blocks": [
-  {
-   "height": 3,
-   "hash": "0000e84c284b8fc62ad59997608ef12a90e020d350c9ab5580228f10b09f696a",
-   "time": 1797833852,
-   "nTx": 1,
-   "size": 248,
-   "weight": 884,
-   "difficulty": 1.52587890625e-05,
-   "bits": "1f00ffff",
-   "nonce": 92123,
-   "confirmations": 1,
-   "reward": 50.0,
-   "miner": "ebtc1qg4m4w0l5tr3dg9cjjkapu4z063wc663rpsyxmh",
-   "isGenesis": false,
-   "merkleroot": "fe4c11b6cf0cf0872f9ea833eaa287b66fe6bf2d051a86cebf1798509264e3a0",
-   "version": 536870912,
-   "versionHex": "20000000",
-   "chainwork": "0000000000000000000000000000000000000000000000000000000000040004",
-   "previousBlockHash": "0000287ee0bb373d12df7caa31ad199b1275f95e0dda27d522e57b1c8ff53db2",
-   "nextBlockHash": null,
-   "transactions": [
-    {
-     "txid": "fe4c11b6cf0cf0872f9ea833eaa287b66fe6bf2d051a86cebf1798509264e3a0",
-     "hash": "9faaa32fd2c256ad9e1bbe93da473f618da76655574d282e80a0314bdf941885",
-     "size": 167,
-     "vsize": 140,
-     "weight": 560,
-     "version": 2,
-     "locktime": 2,
-     "isCoinbase": true,
-     "blockHeight": 3,
-     "confirmations": null,
-     "totalOut": 50.0,
-     "inputs": [
-      {
-       "coinbase": true
-      }
-     ],
-     "outputs": [
-      {
-       "n": 0,
-       "value": 50.0,
-       "address": "ebtc1qg4m4w0l5tr3dg9cjjkapu4z063wc663rpsyxmh",
-       "type": "witness_v0_keyhash"
-      },
-      {
-       "n": 1,
-       "value": 0.0,
-       "address": null,
-       "type": "nulldata"
-      }
-     ]
-    }
-   ],
-   "genesisMessage": null
+  "snapshotAt": 1797839549,
+  "snapshotHeight": 3,
+  "stats": {
+    "chain": "main",
+    "height": 3,
+    "bestBlockHash": "0000c573b1e0c3d23d61f38a97f739d19012f69aa3766466e3e6e208dc0a39e5",
+    "difficulty": 1.52587890625e-05,
+    "bits": "1f00ffff",
+    "blockReward": 50.0,
+    "issuedSupply": 200.0,
+    "utxoSupply": 150.0,
+    "utxoCount": 3,
+    "maxSupply": 21000000,
+    "halvingInterval": 210000,
+    "nextHalvingHeight": 210000,
+    "mempoolTxs": 0,
+    "genesisHash": "00000dde823948413e75167072955943b844702a3417e2cf3bc9fb253e15d663",
+    "genesisMessage": "Eternal Bitcoin 21/12/2026 - A new genesis, built to last forever"
   },
-  {
-   "height": 2,
-   "hash": "0000287ee0bb373d12df7caa31ad199b1275f95e0dda27d522e57b1c8ff53db2",
-   "time": 1797833852,
-   "nTx": 1,
-   "size": 248,
-   "weight": 884,
-   "difficulty": 1.52587890625e-05,
-   "bits": "1f00ffff",
-   "nonce": 39833,
-   "confirmations": 2,
-   "reward": 50.0,
-   "miner": "ebtc1qg4m4w0l5tr3dg9cjjkapu4z063wc663rpsyxmh",
-   "isGenesis": false,
-   "merkleroot": "974bcf7c3a9e4a587d6f0ee4252513e4f25368cd5e3c09b16c9058aee0407391",
-   "version": 536870912,
-   "versionHex": "20000000",
-   "chainwork": "0000000000000000000000000000000000000000000000000000000000030003",
-   "previousBlockHash": "0000f705aecc5749cf9bb0d1475425f44ce5785ff474da3b6ecc4536f0c485f9",
-   "nextBlockHash": "0000e84c284b8fc62ad59997608ef12a90e020d350c9ab5580228f10b09f696a",
-   "transactions": [
+  "blocks": [
     {
-     "txid": "974bcf7c3a9e4a587d6f0ee4252513e4f25368cd5e3c09b16c9058aee0407391",
-     "hash": "8b87c93e95c8afc3b9856509be992de0e9658400e8080661cb62e9f1f8606208",
-     "size": 167,
-     "vsize": 140,
-     "weight": 560,
-     "version": 2,
-     "locktime": 1,
-     "isCoinbase": true,
-     "blockHeight": 2,
-     "confirmations": null,
-     "totalOut": 50.0,
-     "inputs": [
-      {
-       "coinbase": true
-      }
-     ],
-     "outputs": [
-      {
-       "n": 0,
-       "value": 50.0,
-       "address": "ebtc1qg4m4w0l5tr3dg9cjjkapu4z063wc663rpsyxmh",
-       "type": "witness_v0_keyhash"
-      },
-      {
-       "n": 1,
-       "value": 0.0,
-       "address": null,
-       "type": "nulldata"
-      }
-     ]
+      "height": 3,
+      "hash": "0000c573b1e0c3d23d61f38a97f739d19012f69aa3766466e3e6e208dc0a39e5",
+      "time": 1797838634,
+      "nTx": 1,
+      "size": 248,
+      "weight": 884,
+      "difficulty": 1.52587890625e-05,
+      "bits": "1f00ffff",
+      "nonce": 53099,
+      "confirmations": 1,
+      "reward": 50.0,
+      "miner": "ebtc1q00lvqzpp09qg9uezddn2qdk749e05tvs27tahm",
+      "isGenesis": false,
+      "merkleroot": "83d02fba591836719bd65e7ef3ebcce181244c58a9f2faca553b9951c0e5624d",
+      "version": 536870912,
+      "versionHex": "20000000",
+      "chainwork": "0000000000000000000000000000000000000000000000000000000000040004",
+      "previousBlockHash": "000085a41e92508e66b61cd3c68c5143778cd117e6e5b543e8e8f2b3af24db1b",
+      "nextBlockHash": null,
+      "transactions": [
+        {
+          "txid": "83d02fba591836719bd65e7ef3ebcce181244c58a9f2faca553b9951c0e5624d",
+          "hash": "ee6ab75fd20c8e4dac21637694a38194513ee91c8d3c858d6b1b59825aa50eb2",
+          "size": 167,
+          "vsize": 140,
+          "weight": 560,
+          "version": 2,
+          "locktime": 2,
+          "isCoinbase": true,
+          "blockHeight": 3,
+          "confirmations": null,
+          "totalOut": 50.0,
+          "inputs": [
+            {
+              "coinbase": true
+            }
+          ],
+          "outputs": [
+            {
+              "n": 0,
+              "value": 50.0,
+              "address": "ebtc1q00lvqzpp09qg9uezddn2qdk749e05tvs27tahm",
+              "type": "witness_v0_keyhash"
+            },
+            {
+              "n": 1,
+              "value": 0.0,
+              "address": null,
+              "type": "nulldata"
+            }
+          ]
+        }
+      ],
+      "genesisMessage": null
+    },
+    {
+      "height": 2,
+      "hash": "000085a41e92508e66b61cd3c68c5143778cd117e6e5b543e8e8f2b3af24db1b",
+      "time": 1797838634,
+      "nTx": 1,
+      "size": 248,
+      "weight": 884,
+      "difficulty": 1.52587890625e-05,
+      "bits": "1f00ffff",
+      "nonce": 1036,
+      "confirmations": 2,
+      "reward": 50.0,
+      "miner": "ebtc1q00lvqzpp09qg9uezddn2qdk749e05tvs27tahm",
+      "isGenesis": false,
+      "merkleroot": "a66dd0d8baefeec214ae9ef1ec938f12e6e4d3ab681ed36fcb37d01e61b246c2",
+      "version": 536870912,
+      "versionHex": "20000000",
+      "chainwork": "0000000000000000000000000000000000000000000000000000000000030003",
+      "previousBlockHash": "0000ebdb40adf6435d019cea6e203ffaccce16e9300171af677708ca9c1b7601",
+      "nextBlockHash": "0000c573b1e0c3d23d61f38a97f739d19012f69aa3766466e3e6e208dc0a39e5",
+      "transactions": [
+        {
+          "txid": "a66dd0d8baefeec214ae9ef1ec938f12e6e4d3ab681ed36fcb37d01e61b246c2",
+          "hash": "6d6be4e73f2fb9a5f11a8144a6beec844dda2e45c59cf7bf6d08b9c7b9b264ed",
+          "size": 167,
+          "vsize": 140,
+          "weight": 560,
+          "version": 2,
+          "locktime": 1,
+          "isCoinbase": true,
+          "blockHeight": 2,
+          "confirmations": null,
+          "totalOut": 50.0,
+          "inputs": [
+            {
+              "coinbase": true
+            }
+          ],
+          "outputs": [
+            {
+              "n": 0,
+              "value": 50.0,
+              "address": "ebtc1q00lvqzpp09qg9uezddn2qdk749e05tvs27tahm",
+              "type": "witness_v0_keyhash"
+            },
+            {
+              "n": 1,
+              "value": 0.0,
+              "address": null,
+              "type": "nulldata"
+            }
+          ]
+        }
+      ],
+      "genesisMessage": null
+    },
+    {
+      "height": 1,
+      "hash": "0000ebdb40adf6435d019cea6e203ffaccce16e9300171af677708ca9c1b7601",
+      "time": 1797838633,
+      "nTx": 1,
+      "size": 248,
+      "weight": 884,
+      "difficulty": 1.52587890625e-05,
+      "bits": "1f00ffff",
+      "nonce": 27382,
+      "confirmations": 3,
+      "reward": 50.0,
+      "miner": "ebtc1q00lvqzpp09qg9uezddn2qdk749e05tvs27tahm",
+      "isGenesis": false,
+      "merkleroot": "ff61467dd8fe50c580b3cdffdf53d32b28bb6751869ebd2fcfd3a0dca8ddefd3",
+      "version": 536870912,
+      "versionHex": "20000000",
+      "chainwork": "0000000000000000000000000000000000000000000000000000000000020002",
+      "previousBlockHash": "00000dde823948413e75167072955943b844702a3417e2cf3bc9fb253e15d663",
+      "nextBlockHash": "000085a41e92508e66b61cd3c68c5143778cd117e6e5b543e8e8f2b3af24db1b",
+      "transactions": [
+        {
+          "txid": "ff61467dd8fe50c580b3cdffdf53d32b28bb6751869ebd2fcfd3a0dca8ddefd3",
+          "hash": "af44b29f40a69fa9105fc2b40bdfd5eae641e7adef45c5b8588afd03ae22e5ba",
+          "size": 167,
+          "vsize": 140,
+          "weight": 560,
+          "version": 2,
+          "locktime": 0,
+          "isCoinbase": true,
+          "blockHeight": 1,
+          "confirmations": null,
+          "totalOut": 50.0,
+          "inputs": [
+            {
+              "coinbase": true
+            }
+          ],
+          "outputs": [
+            {
+              "n": 0,
+              "value": 50.0,
+              "address": "ebtc1q00lvqzpp09qg9uezddn2qdk749e05tvs27tahm",
+              "type": "witness_v0_keyhash"
+            },
+            {
+              "n": 1,
+              "value": 0.0,
+              "address": null,
+              "type": "nulldata"
+            }
+          ]
+        }
+      ],
+      "genesisMessage": null
+    },
+    {
+      "height": 0,
+      "hash": "00000dde823948413e75167072955943b844702a3417e2cf3bc9fb253e15d663",
+      "time": 1797831664,
+      "nTx": 1,
+      "size": 281,
+      "weight": 1124,
+      "difficulty": 1.52587890625e-05,
+      "bits": "1f00ffff",
+      "nonce": 26189,
+      "confirmations": 4,
+      "reward": 50.0,
+      "miner": null,
+      "isGenesis": true,
+      "merkleroot": "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd",
+      "version": 1,
+      "versionHex": "00000001",
+      "chainwork": "0000000000000000000000000000000000000000000000000000000000010001",
+      "previousBlockHash": null,
+      "nextBlockHash": "0000ebdb40adf6435d019cea6e203ffaccce16e9300171af677708ca9c1b7601",
+      "transactions": [
+        {
+          "txid": "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd",
+          "hash": "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd",
+          "size": 200,
+          "vsize": 200,
+          "weight": 800,
+          "version": 1,
+          "locktime": 0,
+          "isCoinbase": true,
+          "blockHeight": 0,
+          "confirmations": null,
+          "totalOut": 50.0,
+          "inputs": [
+            {
+              "coinbase": true
+            }
+          ],
+          "outputs": [
+            {
+              "n": 0,
+              "value": 50.0,
+              "address": null,
+              "type": "pubkey"
+            }
+          ]
+        }
+      ],
+      "genesisMessage": "Eternal Bitcoin 21/12/2026 - A new genesis, built to last forever"
     }
-   ],
-   "genesisMessage": null
+  ],
+  "transactions": {
+    "83d02fba591836719bd65e7ef3ebcce181244c58a9f2faca553b9951c0e5624d": {
+      "txid": "83d02fba591836719bd65e7ef3ebcce181244c58a9f2faca553b9951c0e5624d",
+      "hash": "ee6ab75fd20c8e4dac21637694a38194513ee91c8d3c858d6b1b59825aa50eb2",
+      "size": 167,
+      "vsize": 140,
+      "weight": 560,
+      "version": 2,
+      "locktime": 2,
+      "isCoinbase": true,
+      "blockHeight": 3,
+      "confirmations": 1,
+      "totalOut": 50.0,
+      "inputs": [
+        {
+          "coinbase": true
+        }
+      ],
+      "outputs": [
+        {
+          "n": 0,
+          "value": 50.0,
+          "address": "ebtc1q00lvqzpp09qg9uezddn2qdk749e05tvs27tahm",
+          "type": "witness_v0_keyhash"
+        },
+        {
+          "n": 1,
+          "value": 0.0,
+          "address": null,
+          "type": "nulldata"
+        }
+      ],
+      "blockHash": "0000c573b1e0c3d23d61f38a97f739d19012f69aa3766466e3e6e208dc0a39e5",
+      "blockTime": 1797838634,
+      "inMempool": false
+    },
+    "a66dd0d8baefeec214ae9ef1ec938f12e6e4d3ab681ed36fcb37d01e61b246c2": {
+      "txid": "a66dd0d8baefeec214ae9ef1ec938f12e6e4d3ab681ed36fcb37d01e61b246c2",
+      "hash": "6d6be4e73f2fb9a5f11a8144a6beec844dda2e45c59cf7bf6d08b9c7b9b264ed",
+      "size": 167,
+      "vsize": 140,
+      "weight": 560,
+      "version": 2,
+      "locktime": 1,
+      "isCoinbase": true,
+      "blockHeight": 2,
+      "confirmations": 2,
+      "totalOut": 50.0,
+      "inputs": [
+        {
+          "coinbase": true
+        }
+      ],
+      "outputs": [
+        {
+          "n": 0,
+          "value": 50.0,
+          "address": "ebtc1q00lvqzpp09qg9uezddn2qdk749e05tvs27tahm",
+          "type": "witness_v0_keyhash"
+        },
+        {
+          "n": 1,
+          "value": 0.0,
+          "address": null,
+          "type": "nulldata"
+        }
+      ],
+      "blockHash": "000085a41e92508e66b61cd3c68c5143778cd117e6e5b543e8e8f2b3af24db1b",
+      "blockTime": 1797838634,
+      "inMempool": false
+    },
+    "ff61467dd8fe50c580b3cdffdf53d32b28bb6751869ebd2fcfd3a0dca8ddefd3": {
+      "txid": "ff61467dd8fe50c580b3cdffdf53d32b28bb6751869ebd2fcfd3a0dca8ddefd3",
+      "hash": "af44b29f40a69fa9105fc2b40bdfd5eae641e7adef45c5b8588afd03ae22e5ba",
+      "size": 167,
+      "vsize": 140,
+      "weight": 560,
+      "version": 2,
+      "locktime": 0,
+      "isCoinbase": true,
+      "blockHeight": 1,
+      "confirmations": 3,
+      "totalOut": 50.0,
+      "inputs": [
+        {
+          "coinbase": true
+        }
+      ],
+      "outputs": [
+        {
+          "n": 0,
+          "value": 50.0,
+          "address": "ebtc1q00lvqzpp09qg9uezddn2qdk749e05tvs27tahm",
+          "type": "witness_v0_keyhash"
+        },
+        {
+          "n": 1,
+          "value": 0.0,
+          "address": null,
+          "type": "nulldata"
+        }
+      ],
+      "blockHash": "0000ebdb40adf6435d019cea6e203ffaccce16e9300171af677708ca9c1b7601",
+      "blockTime": 1797838633,
+      "inMempool": false
+    },
+    "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd": {
+      "txid": "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd",
+      "hash": "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd",
+      "size": 200,
+      "vsize": 200,
+      "weight": 800,
+      "version": 1,
+      "locktime": 0,
+      "isCoinbase": true,
+      "blockHeight": 0,
+      "confirmations": 4,
+      "totalOut": 50.0,
+      "inputs": [
+        {
+          "coinbase": true
+        }
+      ],
+      "outputs": [
+        {
+          "n": 0,
+          "value": 50.0,
+          "address": null,
+          "type": "pubkey"
+        }
+      ],
+      "blockHash": "00000dde823948413e75167072955943b844702a3417e2cf3bc9fb253e15d663",
+      "blockTime": 1797831664,
+      "inMempool": false,
+      "isGenesisCoinbase": true
+    }
   },
-  {
-   "height": 1,
-   "hash": "0000f705aecc5749cf9bb0d1475425f44ce5785ff474da3b6ecc4536f0c485f9",
-   "time": 1797833851,
-   "nTx": 1,
-   "size": 248,
-   "weight": 884,
-   "difficulty": 1.52587890625e-05,
-   "bits": "1f00ffff",
-   "nonce": 80262,
-   "confirmations": 3,
-   "reward": 50.0,
-   "miner": "ebtc1qg4m4w0l5tr3dg9cjjkapu4z063wc663rpsyxmh",
-   "isGenesis": false,
-   "merkleroot": "d99b9511c27ab8cb5a946e27e05e9a53695bac17b578ff3781127f6c546314a5",
-   "version": 536870912,
-   "versionHex": "20000000",
-   "chainwork": "0000000000000000000000000000000000000000000000000000000000020002",
-   "previousBlockHash": "00000dde823948413e75167072955943b844702a3417e2cf3bc9fb253e15d663",
-   "nextBlockHash": "0000287ee0bb373d12df7caa31ad199b1275f95e0dda27d522e57b1c8ff53db2",
-   "transactions": [
-    {
-     "txid": "d99b9511c27ab8cb5a946e27e05e9a53695bac17b578ff3781127f6c546314a5",
-     "hash": "86b5f6ae2d694d746450d84651db0d75d7e38cb22c07b5ea93ce6ec8df240c1c",
-     "size": 167,
-     "vsize": 140,
-     "weight": 560,
-     "version": 2,
-     "locktime": 0,
-     "isCoinbase": true,
-     "blockHeight": 1,
-     "confirmations": null,
-     "totalOut": 50.0,
-     "inputs": [
-      {
-       "coinbase": true
-      }
-     ],
-     "outputs": [
-      {
-       "n": 0,
-       "value": 50.0,
-       "address": "ebtc1qg4m4w0l5tr3dg9cjjkapu4z063wc663rpsyxmh",
-       "type": "witness_v0_keyhash"
-      },
-      {
-       "n": 1,
-       "value": 0.0,
-       "address": null,
-       "type": "nulldata"
-      }
-     ]
+  "addresses": {
+    "ebtc1q00lvqzpp09qg9uezddn2qdk749e05tvs27tahm": {
+      "address": "ebtc1q00lvqzpp09qg9uezddn2qdk749e05tvs27tahm",
+      "balance": 150.0,
+      "unspentCount": 3,
+      "totalReceived": 150.0,
+      "history": [
+        {
+          "txid": "83d02fba591836719bd65e7ef3ebcce181244c58a9f2faca553b9951c0e5624d",
+          "blockHeight": 3,
+          "time": 1797838634,
+          "value": 50.0,
+          "coinbase": true
+        },
+        {
+          "txid": "a66dd0d8baefeec214ae9ef1ec938f12e6e4d3ab681ed36fcb37d01e61b246c2",
+          "blockHeight": 2,
+          "time": 1797838634,
+          "value": 50.0,
+          "coinbase": true
+        },
+        {
+          "txid": "ff61467dd8fe50c580b3cdffdf53d32b28bb6751869ebd2fcfd3a0dca8ddefd3",
+          "blockHeight": 1,
+          "time": 1797838633,
+          "value": 50.0,
+          "coinbase": true
+        }
+      ],
+      "scannedFromHeight": 0,
+      "tip": 3,
+      "scanNote": "History found by scanning blocks 0\u20133. Balance is the current unspent total from the UTXO set."
     }
-   ],
-   "genesisMessage": null
-  },
-  {
-   "height": 0,
-   "hash": "00000dde823948413e75167072955943b844702a3417e2cf3bc9fb253e15d663",
-   "time": 1797831664,
-   "nTx": 1,
-   "size": 281,
-   "weight": 1124,
-   "difficulty": 1.52587890625e-05,
-   "bits": "1f00ffff",
-   "nonce": 26189,
-   "confirmations": 4,
-   "reward": 50.0,
-   "miner": null,
-   "isGenesis": true,
-   "merkleroot": "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd",
-   "version": 1,
-   "versionHex": "00000001",
-   "chainwork": "0000000000000000000000000000000000000000000000000000000000010001",
-   "previousBlockHash": null,
-   "nextBlockHash": "0000f705aecc5749cf9bb0d1475425f44ce5785ff474da3b6ecc4536f0c485f9",
-   "transactions": [
-    {
-     "txid": "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd",
-     "hash": "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd",
-     "size": 200,
-     "vsize": 200,
-     "weight": 800,
-     "version": 1,
-     "locktime": 0,
-     "isCoinbase": true,
-     "blockHeight": 0,
-     "confirmations": null,
-     "totalOut": 50.0,
-     "inputs": [
-      {
-       "coinbase": true
-      }
-     ],
-     "outputs": [
-      {
-       "n": 0,
-       "value": 50.0,
-       "address": null,
-       "type": "pubkey"
-      }
-     ]
-    }
-   ],
-   "genesisMessage": "Eternal Bitcoin 21/12/2026 - A new genesis, built to last forever"
   }
- ],
- "transactions": {
-  "fe4c11b6cf0cf0872f9ea833eaa287b66fe6bf2d051a86cebf1798509264e3a0": {
-   "txid": "fe4c11b6cf0cf0872f9ea833eaa287b66fe6bf2d051a86cebf1798509264e3a0",
-   "hash": "9faaa32fd2c256ad9e1bbe93da473f618da76655574d282e80a0314bdf941885",
-   "size": 167,
-   "vsize": 140,
-   "weight": 560,
-   "version": 2,
-   "locktime": 2,
-   "isCoinbase": true,
-   "blockHeight": 3,
-   "confirmations": 1,
-   "totalOut": 50.0,
-   "inputs": [
-    {
-     "coinbase": true
-    }
-   ],
-   "outputs": [
-    {
-     "n": 0,
-     "value": 50.0,
-     "address": "ebtc1qg4m4w0l5tr3dg9cjjkapu4z063wc663rpsyxmh",
-     "type": "witness_v0_keyhash"
-    },
-    {
-     "n": 1,
-     "value": 0.0,
-     "address": null,
-     "type": "nulldata"
-    }
-   ],
-   "blockHash": "0000e84c284b8fc62ad59997608ef12a90e020d350c9ab5580228f10b09f696a",
-   "blockTime": 1797833852,
-   "inMempool": false
-  },
-  "974bcf7c3a9e4a587d6f0ee4252513e4f25368cd5e3c09b16c9058aee0407391": {
-   "txid": "974bcf7c3a9e4a587d6f0ee4252513e4f25368cd5e3c09b16c9058aee0407391",
-   "hash": "8b87c93e95c8afc3b9856509be992de0e9658400e8080661cb62e9f1f8606208",
-   "size": 167,
-   "vsize": 140,
-   "weight": 560,
-   "version": 2,
-   "locktime": 1,
-   "isCoinbase": true,
-   "blockHeight": 2,
-   "confirmations": 2,
-   "totalOut": 50.0,
-   "inputs": [
-    {
-     "coinbase": true
-    }
-   ],
-   "outputs": [
-    {
-     "n": 0,
-     "value": 50.0,
-     "address": "ebtc1qg4m4w0l5tr3dg9cjjkapu4z063wc663rpsyxmh",
-     "type": "witness_v0_keyhash"
-    },
-    {
-     "n": 1,
-     "value": 0.0,
-     "address": null,
-     "type": "nulldata"
-    }
-   ],
-   "blockHash": "0000287ee0bb373d12df7caa31ad199b1275f95e0dda27d522e57b1c8ff53db2",
-   "blockTime": 1797833852,
-   "inMempool": false
-  },
-  "d99b9511c27ab8cb5a946e27e05e9a53695bac17b578ff3781127f6c546314a5": {
-   "txid": "d99b9511c27ab8cb5a946e27e05e9a53695bac17b578ff3781127f6c546314a5",
-   "hash": "86b5f6ae2d694d746450d84651db0d75d7e38cb22c07b5ea93ce6ec8df240c1c",
-   "size": 167,
-   "vsize": 140,
-   "weight": 560,
-   "version": 2,
-   "locktime": 0,
-   "isCoinbase": true,
-   "blockHeight": 1,
-   "confirmations": 3,
-   "totalOut": 50.0,
-   "inputs": [
-    {
-     "coinbase": true
-    }
-   ],
-   "outputs": [
-    {
-     "n": 0,
-     "value": 50.0,
-     "address": "ebtc1qg4m4w0l5tr3dg9cjjkapu4z063wc663rpsyxmh",
-     "type": "witness_v0_keyhash"
-    },
-    {
-     "n": 1,
-     "value": 0.0,
-     "address": null,
-     "type": "nulldata"
-    }
-   ],
-   "blockHash": "0000f705aecc5749cf9bb0d1475425f44ce5785ff474da3b6ecc4536f0c485f9",
-   "blockTime": 1797833851,
-   "inMempool": false
-  },
-  "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd": {
-   "txid": "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd",
-   "hash": "e14168715b949696459b5c2c83238d042fd74c951f5b8331f04c8122099d7bcd",
-   "size": 200,
-   "vsize": 200,
-   "weight": 800,
-   "version": 1,
-   "locktime": 0,
-   "isCoinbase": true,
-   "blockHeight": 0,
-   "confirmations": 4,
-   "totalOut": 50.0,
-   "inputs": [
-    {
-     "coinbase": true
-    }
-   ],
-   "outputs": [
-    {
-     "n": 0,
-     "value": 50.0,
-     "address": null,
-     "type": "pubkey"
-    }
-   ],
-   "blockHash": "00000dde823948413e75167072955943b844702a3417e2cf3bc9fb253e15d663",
-   "blockTime": 1797831664,
-   "inMempool": false,
-   "isGenesisCoinbase": true
-  }
- },
- "addresses": {
-  "ebtc1qg4m4w0l5tr3dg9cjjkapu4z063wc663rpsyxmh": {
-   "address": "ebtc1qg4m4w0l5tr3dg9cjjkapu4z063wc663rpsyxmh",
-   "balance": 150.0,
-   "unspentCount": 3,
-   "totalReceived": 150.0,
-   "history": [
-    {
-     "txid": "fe4c11b6cf0cf0872f9ea833eaa287b66fe6bf2d051a86cebf1798509264e3a0",
-     "blockHeight": 3,
-     "time": 1797833852,
-     "value": 50.0,
-     "coinbase": true
-    },
-    {
-     "txid": "974bcf7c3a9e4a587d6f0ee4252513e4f25368cd5e3c09b16c9058aee0407391",
-     "blockHeight": 2,
-     "time": 1797833852,
-     "value": 50.0,
-     "coinbase": true
-    },
-    {
-     "txid": "d99b9511c27ab8cb5a946e27e05e9a53695bac17b578ff3781127f6c546314a5",
-     "blockHeight": 1,
-     "time": 1797833851,
-     "value": 50.0,
-     "coinbase": true
-    }
-   ],
-   "scannedFromHeight": 0,
-   "tip": 3,
-   "scanNote": "History found by scanning blocks 0\u20133. Balance is the current unspent total from the UTXO set."
-  }
- }
 }
