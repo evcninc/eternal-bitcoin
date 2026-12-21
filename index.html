@@ -295,6 +295,66 @@ cmake --build build -j$(nproc)</code></pre>
         anyone. Whoever holds them controls the coins.</p>
 
       <div class="section-head reveal">
+        <h3>Send and receive EBTC</h3>
+        <p class="section-lede">Yes — your wallet can both receive and send. EBTC is the
+          native coin of its own chain, not a token on another network: there is no
+          contract address, and coins move directly between <code>ebtc1q…</code>
+          addresses on the Eternal Bitcoin network.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3>Receive</h3>
+            <p>Ask your wallet for an address and share that <code>ebtc1q…</code>
+              address with the sender. When they send, the payment appears in your
+              wallet and gains confirmations as new blocks are mined. Mining rewards
+              arrive the same way, paid straight to the address you mine to.</p>
+            <div class="code-block">
+              <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
+              <pre><code># your receiving address — share this, never your keys
+./eternalbitcoin-cli -rpcwallet=miner getnewaddress</code></pre>
+            </div>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3>Send</h3>
+            <p>Send to any <code>ebtc1q…</code> address with one command: the address,
+              then the amount in EBTC. The wallet adds a small network fee in EBTC on
+              top of the amount and returns the transaction id. Double-check the
+              address before sending — a confirmed transaction cannot be reversed.</p>
+            <div class="code-block">
+              <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
+              <pre><code># send 1.5 EBTC to an ebtc1q address (example amount)
+./eternalbitcoin-cli -rpcwallet=miner sendtoaddress &lt;recipient-ebtc1q-address&gt; 1.5</code></pre>
+            </div>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div class="step-body">
+            <h3>Check your transactions</h3>
+            <p><code>listtransactions</code> shows your recent sends, receives and
+              mining rewards with their confirmations. For one transaction, pass its
+              id to <code>gettransaction</code>. You can also look the address or
+              transaction up in the <a href="/explorer/">block explorer</a>.</p>
+            <div class="code-block">
+              <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
+              <pre><code>./eternalbitcoin-cli -rpcwallet=miner listtransactions
+./eternalbitcoin-cli -rpcwallet=miner gettransaction &lt;txid&gt;</code></pre>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <p class="callout reveal"><strong>Rewards mature before they can be sent.</strong>
+        A freshly mined 50&nbsp;EBTC reward is <em>immature</em> and cannot be sent yet.
+        After 100 more blocks it matures, moves into your spendable balance, and can be
+        sent like any other EBTC.</p>
+
+      <div class="section-head reveal">
         <h3>Moving or importing a wallet</h3>
         <p class="section-lede">Two ways to bring a wallet to another node:</p>
       </div>
@@ -447,6 +507,16 @@ cmake --build build -j$(nproc)</code></pre>
             <code>getnewaddress</code>, and check your balance with <code>getbalances</code>.
             Block rewards show as <em>immature</em> until 100 blocks have passed, then they
             become spendable.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">Can I send and receive EBTC?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>Yes. Receive by sharing your
+            <code>ebtc1q…</code> address, and send with
+            <code>sendtoaddress &lt;address&gt; &lt;amount&gt;</code> — the wallet adds a
+            small fee in EBTC and returns the transaction id. Check payments with
+            <code>listtransactions</code> or <code>gettransaction</code>. EBTC is the
+            native coin of its own chain, not a token, and mined rewards must mature
+            for 100 blocks before they can be sent.</p></div>
         </div>
         <div class="accordion-item">
           <h3><button class="accordion-btn" type="button" aria-expanded="false">Is there a seed phrase?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
