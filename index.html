@@ -47,8 +47,9 @@
           <a class="btn btn-ghost" href="#genesis">See the genesis block</a>
           <a class="btn btn-ghost" href="https://github.com/evcninc/eternal-bitcoin/releases/tag/v0.1.0" target="_blank" rel="noreferrer">Download node</a>
         </div>
-        <p class="status-note">Early network — genesis and blocks 1–3 mined and verified locally.
-          Public seed nodes are coming next; download the node from GitHub and mine from genesis today. No price, no promises.</p>
+        <p class="status-note">Early network — the public seed node is live at
+          <code>15.134.184.136:19333</code>. Download the node from GitHub, connect to the seed,
+          and mine from genesis today. No price, no promises.</p>
       </div>
 
       <div class="hero-visual reveal" aria-hidden="true">
@@ -200,12 +201,16 @@ cmake --build build -j$(nproc)</code></pre>
             <h3>Start your node</h3>
             <div class="code-block">
               <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
-              <pre><code>./build/bin/eternalbitcoind -daemon
+              <pre><code>./build/bin/eternalbitcoind -daemon -addnode=15.134.184.136:19333
 ./build/bin/eternalbitcoin-cli getblockcount
-./build/bin/eternalbitcoin-cli getblockhash 0</code></pre>
+./build/bin/eternalbitcoin-cli getblockhash 0
+./build/bin/eternalbitcoin-cli getconnectioncount</code></pre>
             </div>
             <p>The block&nbsp;0 hash must match the genesis hash above.
-              If it does, you are on the Eternal Bitcoin chain.</p>
+              If it does, you are on the Eternal Bitcoin chain. The
+              <code>addnode=15.134.184.136:19333</code> flag connects you to the public
+              seed node — or put <code>addnode=15.134.184.136:19333</code> in your
+              <code>eternalbitcoin.conf</code> so it connects on every start.</p>
           </div>
         </li>
         <li class="step reveal">
@@ -224,9 +229,11 @@ cmake --build build -j$(nproc)</code></pre>
         </li>
       </ol>
 
-      <p class="callout reveal">Public seed nodes are not live yet, so today nodes connect by adding
-        peers manually with <code>addnode &lt;ip&gt;:19333</code>. Seed nodes and downloadable
-        releases are on the roadmap below.</p>
+      <p class="callout reveal">The public seed node is live at
+        <code>15.134.184.136:19333</code> — start your node with
+        <code>-addnode=15.134.184.136:19333</code> to join the network. The public chain
+        starts from the genesis block on the seed; the first blocks mined on it are the
+        public chain's first blocks.</p>
     </div>
   </section>
 
@@ -260,25 +267,26 @@ cmake --build build -j$(nproc)</code></pre>
             <p>Blocks 1–3 mined locally; 150 EBTC immature balance verified.</p>
           </div>
         </li>
-        <li class="timeline-item is-next reveal">
+        <li class="timeline-item is-done reveal">
           <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-card">
-            <div class="timeline-top"><h3>Public seed nodes</h3><span class="badge badge-next">Next</span></div>
-            <p>Always-on nodes so anyone can join the network without manual peers.</p>
+            <div class="timeline-top"><h3>Public seed node</h3><span class="badge badge-done">Live</span></div>
+            <p>Always-on seed node at <code>15.134.184.136:19333</code> — anyone can join
+              the network with <code>addnode=15.134.184.136:19333</code>.</p>
           </div>
         </li>
         <li class="timeline-item reveal">
           <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-card">
             <div class="timeline-top"><h3>Block explorer</h3><span class="badge">Snapshot live</span></div>
-            <p>Browse blocks, transactions, and addresses in the <a href="/explorer/">snapshot explorer</a>. The live explorer arrives with the public seed node.</p>
+            <p>Browse blocks, transactions, and addresses in the <a href="/explorer/">snapshot explorer</a>. A live explorer reading the seed node is next.</p>
           </div>
         </li>
         <li class="timeline-item reveal">
           <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-card">
-            <div class="timeline-top"><h3>Downloadable releases</h3><span class="badge">Planned</span></div>
-            <p>Prebuilt node and wallet binaries for Windows, macOS, and Linux.</p>
+            <div class="timeline-top"><h3>Downloadable releases</h3><span class="badge badge-done">Live</span></div>
+            <p>Prebuilt Linux node release on GitHub; Windows and macOS builds are planned.</p>
           </div>
         </li>
       </ol>
@@ -332,9 +340,11 @@ cmake --build build -j$(nproc)</code></pre>
         </div>
         <div class="accordion-item">
           <h3><button class="accordion-btn" type="button" aria-expanded="false">Is the network public already?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
-          <div class="accordion-panel"><p>Not fully. The genesis block and first blocks are mined and
-            verified locally. A snapshot block explorer and downloadable releases are live; public seed nodes
-            are next on the roadmap.</p></div>
+          <div class="accordion-panel"><p>Yes. The public seed node is live at
+            <code>15.134.184.136:19333</code> — download the node, start it with
+            <code>-addnode=15.134.184.136:19333</code>, and you are on the public chain,
+            which starts from the genesis block on the seed. A snapshot block explorer and
+            downloadable releases are live too; a live explorer is next.</p></div>
         </div>
       </div>
     </div>
