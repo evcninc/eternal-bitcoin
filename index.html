@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Eternal Bitcoin (EBTC) — A new genesis, built to last forever</title>
+<meta name="description" content="Eternal Bitcoin (EBTC): a SHA-256 proof-of-work chain with a 21 million supply cap, 50 EBTC block reward, and halving every 210,000 blocks. Fair launch, CPU mining, genesis mined 21 December 2026."/>
+<link rel="icon" href="assets/logo.webp" type="image/webp"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Eternal Bitcoin home">
+      <img src="assets/logo.webp" alt="" width="36" height="36"/>
+      <span class="brand-name">Eternal Bitcoin</span>
+      <span class="ticker">EBTC</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#parameters">Parameters</a>
+      <a href="#genesis">Genesis</a>
+      <a href="#mine">Mine</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#faq">FAQ</a>
+      <a href="/explorer/">Explorer</a>
+    </nav>
+    <a class="btn btn-gold btn-sm header-cta" href="#mine">Start mining</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>SHA-256 Proof of Work · Genesis 21 December 2026</p>
+        <h1>A new genesis,<br/><span class="gold-text">built to last forever.</span></h1>
+        <p class="lede">Eternal Bitcoin restarts Bitcoin the way it began in 2009:
+          a fixed supply of 21&nbsp;million coins, a 50&nbsp;EBTC block reward,
+          low difficulty, and CPU mining on an ordinary computer.</p>
+        <p class="lede lede-strong">Fair launch — no premine, no ICO, no allocation.
+          Everyone starts from the same genesis block, just like the first Bitcoin miners did.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#mine">Start mining</a>
+          <a class="btn btn-ghost" href="#genesis">See the genesis block</a>
+          <a class="btn btn-ghost" href="https://github.com/evcninc/eternal-bitcoin/releases/tag/v0.1.0" target="_blank" rel="noreferrer">Download node</a>
+        </div>
+        <p class="status-note">Early network — genesis and blocks 1–3 mined and verified locally.
+          Public seed nodes are coming next; download the node from GitHub and mine from genesis today. No price, no promises.</p>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="coin-stage">
+          <span class="ring ring-1"></span>
+          <span class="ring ring-2"></span>
+          <img class="hero-coin" src="assets/logo.webp" alt="" width="300" height="300"/>
+          <span class="chip chip-a">50 EBTC / block</span>
+          <span class="chip chip-b">21,000,000 max supply</span>
+          <span class="chip chip-c">CPU mining</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <dl class="stat-bar reveal">
+        <div class="stat"><dt>Max supply</dt><dd>21,000,000 <span>EBTC</span></dd></div>
+        <div class="stat"><dt>Block reward</dt><dd>50 <span>EBTC</span></dd></div>
+        <div class="stat"><dt>Block time</dt><dd>~10 <span>minutes</span></dd></div>
+        <div class="stat"><dt>Halving</dt><dd>210,000 <span>blocks</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ PARAMETERS ============ -->
+  <section id="parameters" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Network parameters</p>
+        <h2>The rules that made Bitcoin scarce,<br class="br-desktop"/> restarted from block zero.</h2>
+        <p class="section-lede">Every number below is enforced by the node software itself.
+          No foundation, no admin key, no supply schedule anyone can vote to change.</p>
+      </div>
+
+      <div class="param-cards reveal">
+        <article class="param-card">
+          <span class="param-icon" aria-hidden="true">21M</span>
+          <h3>Fixed supply</h3>
+          <p>21,000,000 EBTC will ever exist. The cap is hard-coded, exactly as in Bitcoin.</p>
+        </article>
+        <article class="param-card">
+          <span class="param-icon" aria-hidden="true">50</span>
+          <h3>Full block reward</h3>
+          <p>Every block pays 50 EBTC plus transaction fees — the original 2009 reward.</p>
+        </article>
+        <article class="param-card">
+          <span class="param-icon" aria-hidden="true">½</span>
+          <h3>Halving schedule</h3>
+          <p>The reward halves every 210,000 blocks, roughly every four years: 50 → 25 → 12.5 → …</p>
+        </article>
+        <article class="param-card">
+          <span class="param-icon" aria-hidden="true">⛏</span>
+          <h3>CPU mining</h3>
+          <p>Difficulty starts low, so an ordinary computer can find blocks today. No ASIC required.</p>
+        </article>
+      </div>
+
+      <div class="table-card reveal">
+        <table>
+          <caption class="sr-only">Eternal Bitcoin network parameters</caption>
+          <tbody>
+            <tr><th scope="row">Name / ticker</th><td>Eternal Bitcoin / EBTC</td></tr>
+            <tr><th scope="row">Maximum supply</th><td>21,000,000 EBTC</td></tr>
+            <tr><th scope="row">Initial block reward</th><td>50 EBTC per block</td></tr>
+            <tr><th scope="row">Halving interval</th><td>Every 210,000 blocks (~4 years)</td></tr>
+            <tr><th scope="row">Target block time</th><td>~10 minutes (600 seconds)</td></tr>
+            <tr><th scope="row">Proof of work</th><td>SHA-256d (double SHA-256)</td></tr>
+            <tr><th scope="row">Difficulty adjustment</th><td>Every 2,016 blocks</td></tr>
+            <tr><th scope="row">Coinbase maturity</th><td>100 blocks</td></tr>
+            <tr><th scope="row">P2P port</th><td>19333</td></tr>
+            <tr><th scope="row">Address format</th><td>Bech32 · <code>ebtc1q…</code></td></tr>
+            <tr><th scope="row">Genesis date</th><td>21 December 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="callout reveal">More miners do not reduce the block reward — difficulty rises instead,
+        keeping blocks near 10 minutes. The reward only falls at each halving.</p>
+    </div>
+  </section>
+
+  <!-- ============ GENESIS ============ -->
+  <section id="genesis" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">The genesis block</p>
+        <h2>Block zero carries a message,<br class="br-desktop"/> the way the first Bitcoin block did.</h2>
+        <p class="section-lede">Embedded in the coinbase transaction of block 0, timestamped
+          21 December 2026 — a permanent record of the day this chain began.</p>
+      </div>
+
+      <figure class="genesis-message reveal">
+        <blockquote>“Eternal Bitcoin 21/12/2026 — A new genesis, built to last forever”</blockquote>
+        <figcaption>Coinbase message · Block 0</figcaption>
+      </figure>
+
+      <div class="genesis-card reveal">
+        <div class="hash-block">
+          <span class="field-label">Genesis block hash</span>
+          <div class="hash-row">
+            <code id="genesis-hash">00000dde823948413e75167072955943b844702a3417e2cf3bc9fb253e15d663</code>
+            <button class="btn btn-ghost btn-sm" type="button" data-copy="#genesis-hash">Copy</button>
+          </div>
+        </div>
+        <dl class="fact-grid">
+          <div><dt>Height</dt><dd>0</dd></div>
+          <div><dt>Reward</dt><dd>50 EBTC</dd></div>
+          <div><dt>Timestamp</dt><dd>21 Dec 2026 · 12:41 WIB</dd></div>
+          <div><dt>Blocks since</dt><dd>1–3 mined locally</dd></div>
+        </dl>
+      </div>
+
+      <p class="callout reveal">Initial difficulty is deliberately light, as in 2009, so an ordinary
+        CPU can find blocks today. It adjusts automatically as more miners join.</p>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO MINE ============ -->
+  <section id="mine" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">How to mine</p>
+        <h2>This is the 2009 window.</h2>
+        <p class="section-lede">Mining is a race to find a valid block hash. The first miner to find
+          one adds the block and earns 50&nbsp;EBTC plus transaction fees. Difficulty is still low,
+          so a normal CPU can win blocks today — no ASIC farm, no presale, no head start for insiders.
+          The only way to get EBTC is to mine it, exactly like early Bitcoin.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="step-body">
+            <h3>Build the node</h3>
+            <p>Eternal Bitcoin Core is a fork of Bitcoin Core with the EBTC genesis block,
+              network port 19333, and <code>ebtc1q…</code> addresses.</p>
+            <div class="code-block">
+              <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
+              <pre><code>git clone &lt;eternal-bitcoin-core-repo&gt;
+cd eternal-bitcoin-core
+cmake -B build
+cmake --build build -j$(nproc)</code></pre>
+            </div>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="step-body">
+            <h3>Start your node</h3>
+            <div class="code-block">
+              <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
+              <pre><code>./build/bin/eternalbitcoind -daemon
+./build/bin/eternalbitcoin-cli getblockcount
+./build/bin/eternalbitcoin-cli getblockhash 0</code></pre>
+            </div>
+            <p>The block&nbsp;0 hash must match the genesis hash above.
+              If it does, you are on the Eternal Bitcoin chain.</p>
+          </div>
+        </li>
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div class="step-body">
+            <h3>Create a wallet and mine</h3>
+            <div class="code-block">
+              <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
+              <pre><code>./build/bin/eternalbitcoin-cli createwallet miner
+./build/bin/eternalbitcoin-cli -rpcwallet=miner getnewaddress
+./build/bin/eternalbitcoin-cli -rpcwallet=miner generatetoaddress 1 &lt;your-ebtc1q-address&gt;</code></pre>
+            </div>
+            <p>Each block you find pays 50&nbsp;EBTC to your address.
+              Rewards mature after 100 blocks, then they can be spent.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="callout reveal">Public seed nodes are not live yet, so today nodes connect by adding
+        peers manually with <code>addnode &lt;ip&gt;:19333</code>. Seed nodes and downloadable
+        releases are on the roadmap below.</p>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section id="roadmap" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Roadmap</p>
+        <h2>Built in the open, one block at a time.</h2>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-item is-done reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-top"><h3>Genesis block mined</h3><span class="badge badge-done">Done</span></div>
+            <p>Block zero created and verified, 21 December 2026.</p>
+          </div>
+        </li>
+        <li class="timeline-item is-done reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-top"><h3>Eternal Bitcoin Core</h3><span class="badge badge-done">Done</span></div>
+            <p>Bitcoin Core fork with EBTC parameters; the node builds and runs.</p>
+          </div>
+        </li>
+        <li class="timeline-item is-done reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-top"><h3>First blocks mined</h3><span class="badge badge-done">Done</span></div>
+            <p>Blocks 1–3 mined locally; 150 EBTC immature balance verified.</p>
+          </div>
+        </li>
+        <li class="timeline-item is-next reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-top"><h3>Public seed nodes</h3><span class="badge badge-next">Next</span></div>
+            <p>Always-on nodes so anyone can join the network without manual peers.</p>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-top"><h3>Block explorer</h3><span class="badge">Snapshot live</span></div>
+            <p>Browse blocks, transactions, and addresses in the <a href="/explorer/">snapshot explorer</a>. The live explorer arrives with the public seed node.</p>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-top"><h3>Downloadable releases</h3><span class="badge">Planned</span></div>
+            <p>Prebuilt node and wallet binaries for Windows, macOS, and Linux.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="section">
+    <div class="container container-narrow">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>Frequently asked questions</h2>
+      </div>
+
+      <div class="accordion reveal">
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">What is Eternal Bitcoin?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>A new SHA-256 proof-of-work blockchain that restarts Bitcoin's
+            original monetary rules from a fresh genesis block: 21 million maximum supply,
+            50 EBTC initial block reward, halving every 210,000 blocks.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">How is EBTC different from BTC?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>It is a separate chain with its own genesis block
+            (21 December 2026), network port (19333), and address format (<code>ebtc1q…</code>).
+            EBTC is not Bitcoin and is not affiliated with it.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">Does the reward shrink when more people mine?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>No. The reward stays 50 EBTC per block until the first halving.
+            More miners only raise the difficulty, which keeps blocks near 10 minutes and makes
+            each miner's chance of winning smaller.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">Can I mine with a normal computer?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>Today, yes — this is the early window, like Bitcoin in 2009.
+            Difficulty starts low, the reward is a full 50 EBTC per block, and a normal CPU can find
+            blocks. As more miners join, difficulty adjusts upward every 2,016 blocks and this
+            window closes.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">Was there a premine or an ICO?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>No. Fair launch, the 2009 way: no premine, no ICO, no team
+            allocation, no presale. Every EBTC that will ever exist is created by mining, starting
+            from the same genesis block for everyone.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">Where can I buy EBTC?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>Nowhere yet. There is no market price and no exchange listing.
+            The only way to obtain EBTC today is to mine it.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">Is the network public already?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>Not fully. The genesis block and first blocks are mined and
+            verified locally. A snapshot block explorer and downloadable releases are live; public seed nodes
+            are next on the roadmap.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-panel reveal">
+        <img src="assets/logo.webp" alt="" width="72" height="72"/>
+        <h2>The next block is waiting.</h2>
+        <p>Difficulty is low and the reward is a full 50 EBTC — the same window
+          the first Bitcoin miners had in 2009. It will not stay open forever.</p>
+        <a class="btn btn-gold" href="#mine">Start mining EBTC</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="Eternal Bitcoin home">
+        <img src="assets/logo.webp" alt="" width="34" height="34"/>
+        <span class="brand-name">Eternal Bitcoin</span>
+        <span class="ticker">EBTC</span>
+      </a>
+      <p>A new genesis, built to last forever.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#parameters">Parameters</a>
+      <a href="#genesis">Genesis</a>
+      <a href="#mine">Mine</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#faq">FAQ</a>
+      <a href="/explorer/">Explorer</a>
+    </nav>
+    <dl class="footer-facts">
+      <div><dt>Genesis</dt><dd>21 December 2026</dd></div>
+      <div><dt>Supply cap</dt><dd>21,000,000 EBTC</dd></div>
+      <div><dt>P2P port</dt><dd>19333</dd></div>
+    </dl>
+  </div>
+  <div class="container footer-bottom">
+    <p>Early network. Nothing here is financial advice. EBTC has no market price;
+      mine it because you believe in the experiment, not for profit.</p>
+    <p>© 2026 Eternal Bitcoin</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

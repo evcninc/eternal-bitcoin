@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eternal Bitcoin Explorer — EBTC</title>
+<meta name="description" content="Explore the Eternal Bitcoin (EBTC) chain: blocks, transactions, addresses, genesis block, difficulty and supply.">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<style>
+:root{
+  --bg:#0a0906;--bg-alt:#0e0c08;--surface:#16130c;--surface-2:#1c1810;
+  --line:#2b2415;--line-soft:#211b10;--text:#f5eedd;--muted:#b3a284;--faint:#8a7c5f;
+  --gold:#f5c542;--gold-light:#ffdf8e;--gold-deep:#c9931a;--ink-on-gold:#241a02;
+  --green:#7ee787;--red:#ff9d8a;--radius:18px;--radius-sm:12px;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 85% -10%,rgba(245,197,66,.13),transparent 60%),var(--bg);
+  color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(245,197,66,.35)}
+a{color:var(--gold);text-decoration:none}
+a:hover{color:var(--gold-light)}
+code,.mono{font-family:var(--mono);font-size:.92em;word-break:break-all}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(10,9,6,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.header-inner{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap;padding:10px 0}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--text);flex:0 0 auto}
+.brand img{display:block;border-radius:50%}
+.brand-name{font-weight:800;letter-spacing:-.01em;font-size:17px;white-space:nowrap}
+.brand-sub{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.ticker{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:var(--ink-on-gold);
+  font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:2px 9px;line-height:1.5}
+.search{margin-left:auto;display:flex;gap:8px;flex:1 1 340px;max-width:560px}
+.search input{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);color:var(--text);
+  border-radius:999px;padding:11px 18px;font-family:var(--mono);font-size:13.5px;outline:none;transition:border-color .2s}
+.search input:focus{border-color:var(--gold-deep)}
+.search input::placeholder{color:var(--faint);font-family:var(--font)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:999px;
+  border:1px solid transparent;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;
+  transition:transform .18s ease,filter .18s ease,border-color .18s ease,color .18s ease}
+.btn-gold{background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,#e0aa25);color:var(--ink-on-gold);
+  box-shadow:0 10px 30px rgba(245,197,66,.22)}
+.btn-gold:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--gold-deep);color:var(--gold-light)}
+.btn[disabled]{opacity:.45;cursor:default;transform:none}
+
+/* Layout */
+main{padding:38px 0 72px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 8px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px}
+h1 .grad{background:linear-gradient(92deg,var(--gold-light),var(--gold) 55%,var(--gold-deep));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:680px;margin:0 0 30px}
+h2{font-size:22px;letter-spacing:-.01em;margin:38px 0 16px;display:flex;align-items:center;gap:12px}
+h2 .live{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--green)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(126,231,135,.5);
+  animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(126,231,135,0)}100%{box-shadow:0 0 0 0 rgba(126,231,135,0)}}
+
+/* Stat cards */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:20px 20px 16px;box-shadow:var(--shadow)}
+.stat .label{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:0 0 6px}
+.stat .value{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0}
+.stat .value small{font-size:14px;color:var(--muted);font-weight:700}
+.stat .hint{color:var(--muted);font-size:13px;margin:5px 0 0}
+.supply-bar{height:8px;border-radius:99px;background:var(--line-soft);overflow:hidden;margin-top:12px}
+.supply-bar i{display:block;height:100%;border-radius:99px;min-width:3px;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-light))}
+
+/* Tables / lists */
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+th{text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+  padding:14px 18px;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+td{padding:14px 18px;border-bottom:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(245,197,66,.045)}
+.height-link{font-weight:800;font-size:16px}
+.hash-short{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px}
+.badge-genesis{background:linear-gradient(180deg,var(--gold-light),var(--gold));color:var(--ink-on-gold)}
+.badge-coinbase{background:rgba(126,231,135,.14);color:var(--green);border:1px solid rgba(126,231,135,.35)}
+.pager{display:flex;justify-content:center;padding:18px}
+
+/* Detail */
+.detail-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.detail-head h1{margin-bottom:4px}
+.back{font-weight:700;font-size:14px}
+.kv{display:grid;grid-template-columns:230px 1fr;gap:0}
+.kv dt,.kv dd{margin:0;padding:13px 20px;border-bottom:1px solid var(--line-soft);font-size:14.5px}
+.kv dt{color:var(--faint);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:16px}
+.kv dd{word-break:break-all}
+.kv dt:last-of-type,.kv dd:last-of-type{border-bottom:none}
+.genesis-note{border:1px solid rgba(245,197,66,.4);background:linear-gradient(180deg,rgba(245,197,66,.1),rgba(245,197,66,.03));
+  border-radius:var(--radius);padding:22px 24px;margin-bottom:20px}
+.genesis-note .msg{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;color:var(--gold-light);margin:6px 0 4px}
+.genesis-note p{margin:0;color:var(--muted);font-size:14px}
+.copy-btn{background:var(--surface-2);border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  font-family:inherit;font-size:12px;font-weight:700;padding:3px 12px;margin-left:10px;cursor:pointer;vertical-align:1px}
+.copy-btn:hover{color:var(--gold-light);border-color:var(--gold-deep)}
+.tx-card{padding:20px 22px;border-bottom:1px solid var(--line-soft)}
+.tx-card:last-child{border-bottom:none}
+.tx-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.tx-head .total{margin-left:auto;font-weight:800;color:var(--gold-light)}
+.io{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start}
+.io h3{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.io ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13.5px}
+.io li{background:var(--bg-alt);border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:9px 13px;word-break:break-all}
+.io .arrow{color:var(--gold-deep);font-size:20px;padding-top:26px}
+.io .amt{float:right;font-weight:800;color:var(--text);margin-left:14px}
+.muted{color:var(--muted)} .faint{color:var(--faint)}
+.note{color:var(--muted);font-size:13.5px;margin:14px 2px 0}
+.error-box{border:1px solid rgba(255,157,138,.45);background:rgba(255,157,138,.08);color:var(--red);
+  border-radius:var(--radius);padding:20px 24px;font-weight:600}
+.loading{color:var(--muted);padding:34px 0;text-align:center;font-weight:600}
+.spinner{display:inline-block;width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--gold);
+  border-radius:50%;animation:spin .8s linear infinite;vertical-align:-3px;margin-right:9px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+footer{border-top:1px solid var(--line-soft);padding:30px 0 42px;color:var(--faint);font-size:13.5px}
+.footer-inner{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:16px}.stat .value{font-size:21px}
+  .search{margin-left:0;max-width:none;flex-basis:100%}
+  .kv{grid-template-columns:1fr}
+  .kv dt{padding:13px 20px 0;border-bottom:none}
+  .kv dd{padding:2px 20px 13px}
+  table{min-width:520px}
+  th:nth-child(6),td:nth-child(6),th:nth-child(7),td:nth-child(7){display:none}
+  .io{grid-template-columns:1fr}
+  .io .arrow{transform:rotate(90deg);justify-self:center;padding:0}
+  main{padding-top:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#/">
+      <img src="assets/logo.webp" alt="Eternal Bitcoin logo" width="40" height="40">
+      <span><span class="brand-name">Eternal Bitcoin</span>
+      <span class="brand-sub">Block Explorer</span></span>
+      <span class="ticker">EBTC</span>
+    </a>
+    <a class="btn" href="/" style="text-decoration:none">← Website</a>
+    <form class="search" id="search-form" role="search">
+      <input id="search-input" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Search height, block hash, txid, or ebtc1q address…"
+             aria-label="Search the Eternal Bitcoin chain">
+      <button class="btn btn-gold" type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<main class="container" id="app" aria-live="polite"></main>
+
+<footer>
+  <div class="container footer-inner">
+    <span><strong style="color:var(--muted)">Eternal Bitcoin (EBTC)</strong> — fair launch, no premine, no ICO. 21,000,000 max supply.</span>
+    <span>Genesis <a class="mono" href="#/block/0">00000dde…5d663</a> · <span id="snapshot-note">Snapshot explorer — live explorer arrives with the public seed node.</span></span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const app = document.getElementById("app");
+let refreshTimer = null;
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtInt = (n) => Number(n).toLocaleString("en-US");
+const fmtEbtc = (n, digits = 8) =>
+  Number(n).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: digits });
+const shortHash = (h) => h ? h.slice(0, 10) + "…" + h.slice(-8) : "—";
+const fmtTime = (ts) => new Date(ts * 1000).toLocaleString("en-GB",
+  { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " (local)";
+const fmtDiff = (d) => d === 0 ? "0" : (d < 0.001 ? d.toExponential(3) : d.toLocaleString("en-US", { maximumFractionDigits: 6 }));
+function ago(ts) {
+  const s = Math.max(0, Math.floor(Date.now() / 1000) - ts);
+  if (s < 60) return s + "s ago";
+  if (s < 3600) return Math.floor(s / 60) + "m ago";
+  if (s < 86400) return Math.floor(s / 3600) + "h ago";
+  return Math.floor(s / 86400) + "d ago";
+}
+
+let SNAP = null;
+async function loadSnap() {
+  if (!SNAP) {
+    const res = await fetch("data.json");
+    if (!res.ok) throw new Error("Snapshot data unavailable (" + res.status + ")");
+    SNAP = await res.json();
+    const el = document.getElementById("snapshot-note");
+    if (el) el.textContent = "Snapshot at height " + SNAP.snapshotHeight +
+      " · exported " + new Date(SNAP.snapshotAt * 1000).toLocaleString("en-GB") +
+      " · the live explorer arrives with the public seed node.";
+  }
+  return SNAP;
+}
+async function api(path) {
+  const d = await loadSnap();
+  const [route, qs] = path.split("?");
+  const q = new URLSearchParams(qs || "");
+  if (route === "/api/stats") return d.stats;
+  if (route === "/api/blocks") {
+    const limit = Math.min(parseInt(q.get("limit") || "20", 10), 100);
+    const before = q.get("before") ? parseInt(q.get("before"), 10) : d.snapshotHeight;
+    const blocks = d.blocks.filter((b) => b.height <= before).slice(0, limit)
+      .map(({ transactions, merkleroot, version, versionHex, chainwork,
+              previousBlockHash, nextBlockHash, genesisMessage, ...rest }) => rest);
+    const last = blocks.length ? blocks[blocks.length - 1].height : -1;
+    return { tip: d.snapshotHeight, blocks, nextBefore: last > 0 ? last - 1 : null };
+  }
+  if (route.startsWith("/api/block/")) {
+    const id = decodeURIComponent(route.slice(11));
+    const b = d.blocks.find((x) => String(x.height) === id || x.hash === id.toLowerCase());
+    if (!b) throw new Error("Block not in this snapshot (height " + d.snapshotHeight + ").");
+    return b;
+  }
+  if (route.startsWith("/api/tx/")) {
+    const tx = d.transactions[decodeURIComponent(route.slice(8)).toLowerCase()];
+    if (!tx) throw new Error("Transaction not in this snapshot (height " + d.snapshotHeight + ").");
+    return tx;
+  }
+  if (route.startsWith("/api/address/")) {
+    const a = d.addresses[decodeURIComponent(route.slice(13))];
+    if (!a) throw new Error("Address not seen in this snapshot (height " + d.snapshotHeight + ").");
+    return a;
+  }
+  if (route === "/api/search") {
+    const query = (q.get("q") || "").trim();
+    if (/^\d+$/.test(query)) return { type: "block", id: query };
+    if (/^[0-9a-fA-F]{64}$/.test(query)) {
+      const h = query.toLowerCase();
+      if (d.blocks.some((b) => b.hash === h)) return { type: "block", id: h };
+      if (d.transactions[h]) return { type: "tx", id: h };
+      throw new Error("No block or transaction found for that hash in this snapshot.");
+    }
+    if (d.addresses[query]) return { type: "address", id: query };
+    throw new Error("Nothing found in this snapshot. Try a block height, hash, transaction id, or ebtc1q address.");
+  }
+  throw new Error("Unknown request.");
+}
+function loading(label) {
+  app.innerHTML = '<div class="loading"><span class="spinner"></span>' + esc(label) + "</div>";
+}
+function showError(err) {
+  app.innerHTML = '<p class="eyebrow">Explorer</p><h1>Not found</h1>' +
+    '<div class="error-box">' + esc(err.message) + "</div>" +
+    '<p class="note"><a href="#/">← Back to the latest blocks</a></p>';
+}
+function copyBtn(text) {
+  return '<button class="copy-btn" data-copy="' + esc(text) + '">Copy</button>';
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+    btn.textContent = "Copied ✓";
+    setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+  });
+});
+
+/* ---------------- Home ---------------- */
+async function renderHome() {
+  loading("Reading the Eternal Bitcoin chain…");
+  const [stats, page] = await Promise.all([api("/api/stats"), api("/api/blocks?limit=20")]);
+  const pct = Math.min(100, (stats.issuedSupply / stats.maxSupply) * 100);
+  app.innerHTML = `
+    <p class="eyebrow">Eternal Bitcoin · EBTC</p>
+    <h1>The chain, <span class="grad">block by block.</span></h1>
+    <p class="lede">Every block since the genesis — mined the 2009 way, on ordinary CPUs,
+       50 EBTC at a time. This public explorer reads a snapshot exported from the node; the live explorer arrives with the public seed node.</p>
+
+    <section class="stats" aria-label="Chain statistics">
+      <div class="stat"><p class="label">Block height</p>
+        <p class="value">${fmtInt(stats.height)}</p>
+        <p class="hint">Tip <a class="mono" href="#/block/${esc(stats.bestBlockHash)}">${shortHash(stats.bestBlockHash)}</a></p></div>
+      <div class="stat"><p class="label">Difficulty</p>
+        <p class="value">${fmtDiff(stats.difficulty)}</p>
+        <p class="hint">Bits <code>${esc(stats.bits)}</code> · SHA-256d proof of work</p></div>
+      <div class="stat"><p class="label">Issued supply</p>
+        <p class="value">${fmtEbtc(stats.issuedSupply, 2)} <small>EBTC</small></p>
+        <div class="supply-bar" role="img" aria-label="${pct.toFixed(6)} percent of max supply issued">
+          <i style="width:${Math.max(pct, 0.4)}%"></i></div>
+        <p class="hint">of ${fmtInt(stats.maxSupply)} max · ${stats.utxoSupply != null ? fmtEbtc(stats.utxoSupply, 2) + " EBTC in the UTXO set" : "UTXO total unavailable"}</p></div>
+      <div class="stat"><p class="label">Block reward</p>
+        <p class="value">${fmtEbtc(stats.blockReward, 8)} <small>EBTC</small></p>
+        <p class="hint">Next halving at block ${fmtInt(stats.nextHalvingHeight)}${stats.mempoolTxs != null ? " · " + fmtInt(stats.mempoolTxs) + " tx in mempool" : ""}</p></div>
+    </section>
+
+    <h2>Latest blocks <span class="live"><span class="live-dot"></span>Live</span></h2>
+    <div class="card"><div class="table-wrap"><table>
+      <thead><tr><th>Height</th><th>Hash</th><th>Time</th><th>Transactions</th><th>Reward</th><th>Miner</th><th>Size</th></tr></thead>
+      <tbody id="block-rows">${page.blocks.map(blockRow).join("")}</tbody>
+    </table></div>
+    ${page.nextBefore != null ? '<div class="pager"><button class="btn btn-ghost" id="more-blocks" data-before="' + page.nextBefore + '">Load older blocks</button></div>' : ""}
+    </div>
+    <p class="note">Block 0 is the <a href="#/block/0">genesis block</a> — “${esc(stats.genesisMessage)}”</p>`;
+
+  const more = document.getElementById("more-blocks");
+  if (more) more.addEventListener("click", async () => {
+    more.disabled = true; more.textContent = "Loading…";
+    try {
+      const next = await api("/api/blocks?limit=20&before=" + more.dataset.before);
+      document.getElementById("block-rows").insertAdjacentHTML("beforeend", next.blocks.map(blockRow).join(""));
+      if (next.nextBefore != null) { more.dataset.before = next.nextBefore; more.disabled = false; more.textContent = "Load older blocks"; }
+      else more.remove();
+    } catch (err) { more.textContent = err.message; }
+  });
+
+  clearTimeout(refreshTimer);
+}
+
+function blockRow(b) {
+  return `<tr>
+    <td><a class="height-link" href="#/block/${b.height}">${fmtInt(b.height)}</a>${b.isGenesis ? '<span class="badge badge-genesis">Genesis</span>' : ""}</td>
+    <td><a class="hash-short" href="#/block/${esc(b.hash)}" title="${esc(b.hash)}">${shortHash(b.hash)}</a></td>
+    <td title="${esc(fmtTime(b.time))}">${ago(b.time)}</td>
+    <td>${fmtInt(b.nTx)}</td>
+    <td><strong>${fmtEbtc(b.reward, 8)}</strong> EBTC</td>
+    <td>${b.miner ? '<a class="hash-short" href="#/address/' + esc(b.miner) + '" title="' + esc(b.miner) + '">' + esc(b.miner.slice(0, 12)) + "…" + esc(b.miner.slice(-6)) + "</a>" : '<span class="faint">—</span>'}</td>
+    <td class="muted">${fmtInt(b.size)} B</td>
+  </tr>`;
+}
+
+/* ---------------- Block detail ---------------- */
+async function renderBlock(id) {
+  loading("Loading block…");
+  const b = await api("/api/block/" + encodeURIComponent(id));
+  app.innerHTML = `
+    <p><a class="back" href="#/">← Latest blocks</a></p>
+    <div class="detail-head"><div>
+      <p class="eyebrow">${b.isGenesis ? "Genesis block" : "Block"}</p>
+      <h1>Block ${fmtInt(b.height)}${b.isGenesis ? '<span class="badge badge-genesis">Genesis</span>' : ""}</h1>
+      <p class="mono muted" style="margin:0">${esc(b.hash)}${copyBtn(b.hash)}</p>
+    </div></div>
+    ${b.isGenesis ? `<div class="genesis-note">
+      <p class="eyebrow" style="margin:0">Coinbase message</p>
+      <p class="msg">“${esc(b.genesisMessage)}”</p>
+      <p>The first block of Eternal Bitcoin. Its 50 EBTC coinbase is part of the issued supply
+         but, like Bitcoin's genesis, it is not in the UTXO set and can never be spent.</p></div>` : ""}
+    <div class="card"><dl class="kv">
+      <dt>Height</dt><dd>${fmtInt(b.height)}</dd>
+      <dt>Confirmations</dt><dd>${b.confirmations != null ? fmtInt(b.confirmations) : "—"}</dd>
+      <dt>Time</dt><dd>${esc(fmtTime(b.time))} · ${ago(b.time)}</dd>
+      <dt>Transactions</dt><dd>${fmtInt(b.nTx)}</dd>
+      <dt>Block reward</dt><dd><strong>${fmtEbtc(b.reward, 8)} EBTC</strong></dd>
+      <dt>Miner</dt><dd>${b.miner ? '<a href="#/address/' + esc(b.miner) + '">' + esc(b.miner) + "</a>" : "—"}</dd>
+      <dt>Difficulty</dt><dd>${fmtDiff(b.difficulty)} <span class="faint">(bits ${esc(b.bits)})</span></dd>
+      <dt>Nonce</dt><dd class="mono">${fmtInt(b.nonce)}</dd>
+      <dt>Size / weight</dt><dd>${fmtInt(b.size)} bytes · ${fmtInt(b.weight)} WU</dd>
+      <dt>Merkle root</dt><dd class="mono">${esc(b.merkleroot)}</dd>
+      <dt>Version</dt><dd class="mono">${esc(b.versionHex || b.version)}</dd>
+      <dt>Previous block</dt><dd>${b.previousBlockHash ? '<a class="mono" href="#/block/' + esc(b.previousBlockHash) + '">' + esc(b.previousBlockHash) + "</a>" : '<span class="faint">None — this is the beginning</span>'}</dd>
+      <dt>Next block</dt><dd>${b.nextBlockHash ? '<a class="mono" href="#/block/' + esc(b.nextBlockHash) + '">' + esc(b.nextBlockHash) + "</a>" : '<span class="faint">None yet — this is the tip</span>'}</dd>
+    </dl></div>
+    <h2>Transactions</h2>
+    <div class="card">${b.transactions.map((tx) => txCard(tx)).join("") || '<p class="note" style="padding:20px">No transactions.</p>'}</div>`;
+}
+
+/* ---------------- Transaction ---------------- */
+function txCard(tx) {
+  const inputs = tx.inputs.map((i) => i.coinbase
+    ? "<li><strong>Coinbase</strong> <span class='faint'>(newly mined EBTC)</span></li>"
+    : '<li><a class="mono" href="#/tx/' + esc(i.txid) + '">' + shortHash(i.txid) + "</a> <span class='faint'>output " + esc(i.vout) + "</span></li>").join("");
+  const outputs = tx.outputs.map((o) =>
+    "<li>" + (o.address
+      ? '<a class="mono" href="#/address/' + esc(o.address) + '">' + esc(o.address) + "</a>"
+      : '<span class="faint">' + esc(o.type || "no address") + "</span>") +
+    '<span class="amt">' + fmtEbtc(o.value, 8) + " EBTC</span></li>").join("");
+  return `<div class="tx-card">
+    <div class="tx-head">
+      <a class="mono" href="#/tx/${esc(tx.txid)}">${esc(tx.txid)}</a>
+      ${tx.isCoinbase ? '<span class="badge badge-coinbase">Coinbase</span>' : ""}
+      <span class="total">${fmtEbtc(tx.totalOut, 8)} EBTC</span>
+    </div>
+    <div class="io">
+      <div><h3>Inputs</h3><ul>${inputs || "<li class='faint'>—</li>"}</ul></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div><h3>Outputs</h3><ul>${outputs || "<li class='faint'>—</li>"}</ul></div>
+    </div></div>`;
+}
+
+async function renderTx(txid) {
+  loading("Loading transaction…");
+  const tx = await api("/api/tx/" + encodeURIComponent(txid));
+  app.innerHTML = `
+    <p><a class="back" href="#/">← Latest blocks</a></p>
+    <div class="detail-head"><div>
+      <p class="eyebrow">Transaction${tx.isCoinbase ? " · Coinbase" : ""}</p>
+      <h1 style="font-size:clamp(22px,3.4vw,32px)">Transaction</h1>
+      <p class="mono muted" style="margin:0">${esc(tx.txid)}${copyBtn(tx.txid)}</p>
+    </div></div>
+    <div class="card"><dl class="kv">
+      <dt>Status</dt><dd>${tx.blockHash
+        ? 'Confirmed in <a href="#/block/' + esc(tx.blockHash) + '">block ' + fmtInt(tx.blockHeight) + "</a>" +
+          (tx.confirmations != null ? " · " + fmtInt(tx.confirmations) + " confirmations" : "")
+        : "In the mempool, not yet mined"}</dd>
+      ${tx.blockTime ? "<dt>Block time</dt><dd>" + esc(fmtTime(tx.blockTime)) + "</dd>" : ""}
+      <dt>Total output</dt><dd><strong>${fmtEbtc(tx.totalOut, 8)} EBTC</strong></dd>
+      <dt>Size / vsize</dt><dd>${fmtInt(tx.size)} bytes · ${fmtInt(tx.vsize)} vB · ${fmtInt(tx.weight)} WU</dd>
+      <dt>Version / locktime</dt><dd class="mono">${esc(tx.version)} / ${esc(tx.locktime)}</dd>
+    </dl></div>
+    <h2>Inputs and outputs</h2>
+    <div class="card">${txCard(tx)}</div>`;
+}
+
+/* ---------------- Address ---------------- */
+async function renderAddress(address) {
+  loading("Scanning the chain for this address…");
+  const a = await api("/api/address/" + encodeURIComponent(address));
+  const rows = a.history.map((h) => `<tr>
+      <td><a class="mono" href="#/tx/${esc(h.txid)}" title="${esc(h.txid)}">${shortHash(h.txid)}</a>${h.coinbase ? '<span class="badge badge-coinbase">Coinbase</span>' : ""}</td>
+      <td><a href="#/block/${h.blockHeight}">${fmtInt(h.blockHeight)}</a></td>
+      <td title="${esc(fmtTime(h.time))}">${ago(h.time)}</td>
+      <td><strong>+${fmtEbtc(h.value, 8)}</strong> EBTC</td>
+    </tr>`).join("");
+  app.innerHTML = `
+    <p><a class="back" href="#/">← Latest blocks</a></p>
+    <div class="detail-head"><div>
+      <p class="eyebrow">Address</p>
+      <h1 style="font-size:clamp(20px,3.2vw,30px)" class="mono">${esc(a.address)}</h1>
+      <p style="margin:0">${copyBtn(a.address)}</p>
+    </div></div>
+    <section class="stats" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><p class="label">Balance</p>
+        <p class="value">${a.balance != null ? fmtEbtc(a.balance, 8) : "—"} <small>EBTC</small></p>
+        <p class="hint">${a.unspentCount != null ? fmtInt(a.unspentCount) + " unspent output" + (a.unspentCount === 1 ? "" : "s") : "UTXO scan unavailable"}</p></div>
+      <div class="stat"><p class="label">Total received</p>
+        <p class="value">${fmtEbtc(a.totalReceived, 8)} <small>EBTC</small></p>
+        <p class="hint">In blocks ${fmtInt(a.scannedFromHeight)}–${fmtInt(a.tip)}</p></div>
+      <div class="stat"><p class="label">Payments found</p>
+        <p class="value">${fmtInt(a.history.length)}</p>
+        <p class="hint">Outputs paying this address</p></div>
+    </section>
+    <h2>History</h2>
+    <div class="card"><div class="table-wrap"><table>
+      <thead><tr><th>Transaction</th><th>Block</th><th>Time</th><th>Received</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="4" class="muted">No payments to this address found in the scanned blocks.</td></tr>'}</tbody>
+    </table></div></div>
+    <p class="note">${esc(a.scanNote)} Coinbase rewards mature after 100 blocks before they can be spent.</p>`;
+}
+
+/* ---------------- Router + search ---------------- */
+function route() {
+  clearTimeout(refreshTimer);
+  const hash = location.hash || "#/";
+  const parts = hash.replace(/^#\//, "").split("/");
+  const page = parts[0] || "";
+  const arg = decodeURIComponent(parts.slice(1).join("/"));
+  window.scrollTo(0, 0);
+  const run = page === "" ? renderHome()
+    : page === "block" ? renderBlock(arg)
+    : page === "tx" ? renderTx(arg)
+    : page === "address" ? renderAddress(arg)
+    : Promise.reject(new Error("Unknown page."));
+  run.catch(showError);
+}
+window.addEventListener("hashchange", route);
+
+document.getElementById("search-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = document.getElementById("search-input");
+  const q = input.value.trim();
+  if (!q) return;
+  loading("Searching…");
+  try {
+    const hit = await api("/api/search?q=" + encodeURIComponent(q));
+    location.hash = "#/" + hit.type + "/" + encodeURIComponent(hit.id);
+    if ((location.hash || "#/") === "#/" + hit.type + "/" + encodeURIComponent(hit.id)) route();
+  } catch (err) { showError(err); }
+});
+
+route();
+</script>
+</body>
+</html>
