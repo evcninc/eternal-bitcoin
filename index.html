@@ -46,7 +46,7 @@
         <div class="cta-row">
           <a class="btn btn-gold" href="#mine">Start mining</a>
           <a class="btn btn-ghost" href="#genesis">See the genesis block</a>
-          <a class="btn btn-ghost" href="https://github.com/evcninc/eternal-bitcoin/releases/tag/v0.1.0" target="_blank" rel="noreferrer">Download node</a>
+          <a class="btn btn-ghost" href="https://github.com/evcninc/eternal-bitcoin/releases/download/v0.1.0/eternal-bitcoin-0.1.0-linux-x86_64.2.tar.gz">Download node</a>
         </div>
         <p class="status-note">Early network — the public seed node is live at
           <code>15.134.184.136:19333</code>. Download the node from GitHub, connect to the seed,
@@ -188,10 +188,11 @@
             <h3>Download the node</h3>
             <p>Eternal Bitcoin Core is a fork of Bitcoin Core with the EBTC genesis block,
               network port 19333, and <code>ebtc1q…</code> addresses. The prebuilt
-              Linux x86_64 node is on <a href="https://github.com/evcninc/eternal-bitcoin/releases/tag/v0.1.0" target="_blank" rel="noreferrer">GitHub Releases (v0.1.0)</a>:</p>
+              Linux x86_64 node is on <a href="https://github.com/evcninc/eternal-bitcoin/releases/download/v0.1.0/eternal-bitcoin-0.1.0-linux-x86_64.2.tar.gz">GitHub Releases (v0.1.0)</a>:</p>
             <div class="code-block">
               <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
-              <pre><code>tar -xzf eternal-bitcoin-0.1.0-linux-x86_64.tar.gz
+              <pre><code>curl -LO https://github.com/evcninc/eternal-bitcoin/releases/download/v0.1.0/eternal-bitcoin-0.1.0-linux-x86_64.2.tar.gz
+tar -xzf eternal-bitcoin-0.1.0-linux-x86_64.2.tar.gz
 cd eternal-bitcoin-0.1.0-linux-x86_64
 sha256sum -c SHA256SUMS</code></pre>
             </div>
