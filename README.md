@@ -23,10 +23,9 @@ or put this line in `eternalbitcoin.conf`:
 addnode=15.134.184.136:19333
 ```
 
-Honest status: the public chain starts from the genesis block on the seed
-node. Blocks 1–3 were mined and verified on a local test node and are not
-part of the public chain yet; the first blocks mined through the seed are
-the public chain's first blocks. No price or user numbers are claimed.
+Honest status: blocks 1–3 are on the public chain (public height 3 at the
+21 December 2026 launch check); see the live explorer for the current
+height. No price or user numbers are claimed.
 
 ## Download
 
@@ -35,7 +34,8 @@ Prebuilt Linux node: see the
 
 ## Files
 
-- `index.html` — hero, parameters, genesis block, how to mine, roadmap, FAQ
+- `index.html` — hero, parameters, genesis block, how to mine, wallet
+  (create, balance, send/receive, import), roadmap, FAQ
 - `styles.css` — dark/gold theme, mobile-first
 - `main.js` — copy-to-clipboard for the genesis hash
 - `assets/logo.webp` — official orange coin logo with the letter E
