@@ -29,8 +29,16 @@ height. No price or user numbers are claimed.
 
 ## Download
 
-Prebuilt Linux node: see the
+Prebuilt Linux node (v0.1.0): download
+[eternal-bitcoin-0.1.0-linux-x86_64.2.tar.gz](https://github.com/evcninc/eternal-bitcoin/releases/download/v0.1.0/eternal-bitcoin-0.1.0-linux-x86_64.2.tar.gz),
+or see the
 [v0.1.0 release](https://github.com/evcninc/eternal-bitcoin/releases/tag/v0.1.0).
+
+```sh
+curl -LO https://github.com/evcninc/eternal-bitcoin/releases/download/v0.1.0/eternal-bitcoin-0.1.0-linux-x86_64.2.tar.gz
+tar -xzf eternal-bitcoin-0.1.0-linux-x86_64.2.tar.gz
+cd eternal-bitcoin-0.1.0-linux-x86_64
+```
 
 ## Files
 
