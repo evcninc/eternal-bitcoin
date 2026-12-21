@@ -25,7 +25,7 @@
       <a href="#wallet">Wallet</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
-      <a href="/explorer/">Explorer</a>
+      <a href="http://15.134.184.136:8080/">Explorer</a>
     </nav>
     <a class="btn btn-gold btn-sm header-cta" href="#mine">Start mining</a>
   </div>
@@ -339,7 +339,7 @@ cmake --build build -j$(nproc)</code></pre>
             <p><code>listtransactions</code> shows your recent sends, receives and
               mining rewards with their confirmations. For one transaction, pass its
               id to <code>gettransaction</code>. You can also look the address or
-              transaction up in the <a href="/explorer/">block explorer</a>.</p>
+              transaction up in the <a href="http://15.134.184.136:8080/">block explorer</a>.</p>
             <div class="code-block">
               <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
               <pre><code>./eternalbitcoin-cli -rpcwallet=miner listtransactions
@@ -431,8 +431,8 @@ cmake --build build -j$(nproc)</code></pre>
         <li class="timeline-item reveal">
           <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-card">
-            <div class="timeline-top"><h3>Block explorer</h3><span class="badge">Snapshot live</span></div>
-            <p>Browse blocks, transactions, and addresses in the <a href="/explorer/">snapshot explorer</a>. A live explorer reading the seed node is next.</p>
+            <div class="timeline-top"><h3>Block explorer</h3><span class="badge badge-done">Live</span></div>
+            <p>Browse blocks, transactions, and addresses in the <a href="http://15.134.184.136:8080/">live explorer</a>, reading the public chain directly from the seed node.</p>
           </div>
         </li>
         <li class="timeline-item reveal">
@@ -496,8 +496,7 @@ cmake --build build -j$(nproc)</code></pre>
           <div class="accordion-panel"><p>Yes. The public seed node is live at
             <code>15.134.184.136:19333</code> — download the node, start it with
             <code>-addnode=15.134.184.136:19333</code>, and you are on the public chain,
-            which starts from the genesis block on the seed. A snapshot block explorer and
-            downloadable releases are live too; a live explorer is next.</p></div>
+            which starts from the genesis block on the seed. The <a href="http://15.134.184.136:8080/">live block explorer</a> and downloadable releases are live too.</p></div>
         </div>
 
         <div class="accordion-item">
@@ -565,7 +564,7 @@ cmake --build build -j$(nproc)</code></pre>
       <a href="#mine">Mine</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
-      <a href="/explorer/">Explorer</a>
+      <a href="http://15.134.184.136:8080/">Explorer</a>
     </nav>
     <dl class="footer-facts">
       <div><dt>Genesis</dt><dd>21 December 2026</dd></div>
