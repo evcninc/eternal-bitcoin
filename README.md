@@ -1,7 +1,6 @@
 # Eternal Bitcoin (EBTC)
 
-Static, mobile-first website for Eternal Bitcoin, with a snapshot block
-explorer under `explorer/`. All English. Dark/gold design in the spirit of
+Static, mobile-first website for Eternal Bitcoin. All English. Dark/gold design in the spirit of
 a modern Bitcoin.org. Live at https://eternalbitcoin.vercel.app
 
 ## Narrative
@@ -40,5 +39,5 @@ Prebuilt Linux node: see the
 - `styles.css` — dark/gold theme, mobile-first
 - `main.js` — copy-to-clipboard for the genesis hash
 - `assets/logo.webp` — official orange coin logo with the letter E
-- `explorer/` — snapshot block explorer (live explorer reading the seed
-  node is next)
+- Live block explorer: http://15.134.184.136:8080/ (reads the public
+  chain directly from the seed node)
