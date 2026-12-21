@@ -1,0 +1,19 @@
+# Eternal Bitcoin (EBTC) example configuration
+# Copy to ~/.eternalbitcoin/eternalbitcoin.conf and edit.
+
+# Accept incoming peer connections (recommended if your port is open).
+listen=1
+port=19333
+
+# RPC (local only by default — never expose RPC to the internet).
+rpcport=19332
+server=1
+
+# Index all transactions (needed for explorer-style lookups).
+txindex=1
+
+# Fallback fee for wallet sends while fee estimation has no data.
+fallbackfee=0.0001
+
+# Connect to the public seed node (live).
+addnode=15.134.184.136:19333
