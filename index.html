@@ -22,7 +22,6 @@
       <a href="#genesis">Genesis</a>
       <a href="#mine">Mine</a>
       <a href="#wallet">Wallet</a>
-      <a href="#wallet">Wallet</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
       <a href="http://15.134.184.136:8080/">Explorer</a>
@@ -51,7 +50,8 @@
         </div>
         <p class="status-note">Early network — the public seed node is live at
           <code>15.134.184.136:19333</code>. Download the node from GitHub, connect to the seed,
-          and mine from genesis today. No price, no promises.</p>
+          and mine the next blocks today — the public chain is already past genesis
+          (blocks 1–3 are on it; see the <a href="http://15.134.184.136:8080/">live explorer</a> for the current height). No price, no promises.</p>
       </div>
 
       <div class="hero-visual reveal" aria-hidden="true">
@@ -159,8 +159,8 @@
         <dl class="fact-grid">
           <div><dt>Height</dt><dd>0</dd></div>
           <div><dt>Reward</dt><dd>50 EBTC</dd></div>
-          <div><dt>Timestamp</dt><dd>21 Dec 2026 · 12:41 WIB</dd></div>
-          <div><dt>Blocks since</dt><dd>1–3 mined locally</dd></div>
+          <div><dt>Timestamp</dt><dd>21 Dec 2026 · 05:41 UTC</dd></div>
+          <div><dt>Blocks since</dt><dd>1–3 on the public chain</dd></div>
         </dl>
       </div>
 
@@ -185,15 +185,15 @@
         <li class="step reveal">
           <span class="step-num" aria-hidden="true">1</span>
           <div class="step-body">
-            <h3>Build the node</h3>
+            <h3>Download the node</h3>
             <p>Eternal Bitcoin Core is a fork of Bitcoin Core with the EBTC genesis block,
-              network port 19333, and <code>ebtc1q…</code> addresses.</p>
+              network port 19333, and <code>ebtc1q…</code> addresses. The prebuilt
+              Linux x86_64 node is on <a href="https://github.com/evcninc/eternal-bitcoin/releases/tag/v0.1.0" target="_blank" rel="noreferrer">GitHub Releases (v0.1.0)</a>:</p>
             <div class="code-block">
               <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
-              <pre><code>git clone &lt;eternal-bitcoin-core-repo&gt;
-cd eternal-bitcoin-core
-cmake -B build
-cmake --build build -j$(nproc)</code></pre>
+              <pre><code>tar -xzf eternal-bitcoin-0.1.0-linux-x86_64.tar.gz
+cd eternal-bitcoin-0.1.0-linux-x86_64
+sha256sum -c SHA256SUMS</code></pre>
             </div>
           </div>
         </li>
@@ -203,10 +203,10 @@ cmake --build build -j$(nproc)</code></pre>
             <h3>Start your node</h3>
             <div class="code-block">
               <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
-              <pre><code>./build/bin/eternalbitcoind -daemon -addnode=15.134.184.136:19333
-./build/bin/eternalbitcoin-cli getblockcount
-./build/bin/eternalbitcoin-cli getblockhash 0
-./build/bin/eternalbitcoin-cli getconnectioncount</code></pre>
+              <pre><code>./bin/eternalbitcoind -daemon -addnode=15.134.184.136:19333
+./bin/eternalbitcoin-cli getblockcount
+./bin/eternalbitcoin-cli getblockhash 0
+./bin/eternalbitcoin-cli getconnectioncount</code></pre>
             </div>
             <p>The block&nbsp;0 hash must match the genesis hash above.
               If it does, you are on the Eternal Bitcoin chain. The
@@ -221,9 +221,9 @@ cmake --build build -j$(nproc)</code></pre>
             <h3>Create a wallet and mine</h3>
             <div class="code-block">
               <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
-              <pre><code>./build/bin/eternalbitcoin-cli createwallet miner
-./build/bin/eternalbitcoin-cli -rpcwallet=miner getnewaddress
-./build/bin/eternalbitcoin-cli -rpcwallet=miner generatetoaddress 1 &lt;your-ebtc1q-address&gt;</code></pre>
+              <pre><code>./bin/eternalbitcoin-cli createwallet miner
+./bin/eternalbitcoin-cli -rpcwallet=miner getnewaddress
+./bin/eternalbitcoin-cli -rpcwallet=miner generatetoaddress 1 &lt;your-ebtc1q-address&gt;</code></pre>
             </div>
             <p>Each block you find pays 50&nbsp;EBTC to your address.
               Rewards mature after 100 blocks, then they can be spent.</p>
@@ -233,9 +233,9 @@ cmake --build build -j$(nproc)</code></pre>
 
       <p class="callout reveal">The public seed node is live at
         <code>15.134.184.136:19333</code> — start your node with
-        <code>-addnode=15.134.184.136:19333</code> to join the network. The public chain
-        starts from the genesis block on the seed; the first blocks mined on it are the
-        public chain's first blocks.</p>
+        <code>-addnode=15.134.184.136:19333</code> to join the network. Blocks 1–3 are already on the
+        public chain — check the <a href="http://15.134.184.136:8080/">live explorer</a>
+        for the current height before you mine.</p>
     </div>
   </section>
 
@@ -279,14 +279,14 @@ cmake --build build -j$(nproc)</code></pre>
       <div class="code-block reveal">
         <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
         <pre><code># create a wallet and get your ebtc1q address
-./eternalbitcoin-cli createwallet miner
-./eternalbitcoin-cli -rpcwallet=miner getnewaddress
+./bin/eternalbitcoin-cli createwallet miner
+./bin/eternalbitcoin-cli -rpcwallet=miner getnewaddress
 
 # check your balance (spendable + immature rewards)
-./eternalbitcoin-cli -rpcwallet=miner getbalances
+./bin/eternalbitcoin-cli -rpcwallet=miner getbalances
 
 # back up the wallet file — keep the copy somewhere safe and offline
-./eternalbitcoin-cli -rpcwallet=miner backupwallet /path/to/miner-backup.dat</code></pre>
+./bin/eternalbitcoin-cli -rpcwallet=miner backupwallet /path/to/miner-backup.dat</code></pre>
       </div>
 
       <p class="callout reveal"><strong>Back up your wallet file.</strong> If the wallet
@@ -313,7 +313,7 @@ cmake --build build -j$(nproc)</code></pre>
             <div class="code-block">
               <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
               <pre><code># your receiving address — share this, never your keys
-./eternalbitcoin-cli -rpcwallet=miner getnewaddress</code></pre>
+./bin/eternalbitcoin-cli -rpcwallet=miner getnewaddress</code></pre>
             </div>
           </div>
         </li>
@@ -328,7 +328,7 @@ cmake --build build -j$(nproc)</code></pre>
             <div class="code-block">
               <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
               <pre><code># send 1.5 EBTC to an ebtc1q address (example amount)
-./eternalbitcoin-cli -rpcwallet=miner sendtoaddress &lt;recipient-ebtc1q-address&gt; 1.5</code></pre>
+./bin/eternalbitcoin-cli -rpcwallet=miner sendtoaddress &lt;recipient-ebtc1q-address&gt; 1.5</code></pre>
             </div>
           </div>
         </li>
@@ -342,8 +342,8 @@ cmake --build build -j$(nproc)</code></pre>
               transaction up in the <a href="http://15.134.184.136:8080/">block explorer</a>.</p>
             <div class="code-block">
               <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
-              <pre><code>./eternalbitcoin-cli -rpcwallet=miner listtransactions
-./eternalbitcoin-cli -rpcwallet=miner gettransaction &lt;txid&gt;</code></pre>
+              <pre><code>./bin/eternalbitcoin-cli -rpcwallet=miner listtransactions
+./bin/eternalbitcoin-cli -rpcwallet=miner gettransaction &lt;txid&gt;</code></pre>
             </div>
           </div>
         </li>
@@ -367,7 +367,7 @@ cmake --build build -j$(nproc)</code></pre>
               node's data directory, then load it. All addresses and balances come with it.</p>
             <div class="code-block">
               <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
-              <pre><code>./eternalbitcoin-cli loadwallet miner</code></pre>
+              <pre><code>./bin/eternalbitcoin-cli loadwallet miner</code></pre>
             </div>
           </div>
         </li>
@@ -381,8 +381,8 @@ cmake --build build -j$(nproc)</code></pre>
               a website or chat.</p>
             <div class="code-block">
               <div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span></div>
-              <pre><code>./eternalbitcoin-cli -rpcwallet=miner dumpprivkey &lt;your-ebtc1q-address&gt;
-./eternalbitcoin-cli -rpcwallet=miner importprivkey &lt;private-key&gt;</code></pre>
+              <pre><code>./bin/eternalbitcoin-cli -rpcwallet=miner dumpprivkey &lt;your-ebtc1q-address&gt;
+./bin/eternalbitcoin-cli -rpcwallet=miner importprivkey &lt;private-key&gt;</code></pre>
             </div>
           </div>
         </li>
@@ -417,14 +417,14 @@ cmake --build build -j$(nproc)</code></pre>
           <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-card">
             <div class="timeline-top"><h3>First blocks mined</h3><span class="badge badge-done">Done</span></div>
-            <p>Blocks 1–3 mined locally; 150 EBTC immature balance verified.</p>
+            <p>Blocks 1–3 are on the public chain (150 EBTC in immature rewards); see the live explorer for the current height.</p>
           </div>
         </li>
         <li class="timeline-item is-done reveal">
           <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-card">
             <div class="timeline-top"><h3>Public seed node</h3><span class="badge badge-done">Live</span></div>
-            <p>Always-on seed node at <code>15.134.184.136:19333</code> — anyone can join
+            <p>Public seed node live at <code>15.134.184.136:19333</code> — anyone can join
               the network with <code>addnode=15.134.184.136:19333</code>.</p>
           </div>
         </li>
@@ -496,7 +496,7 @@ cmake --build build -j$(nproc)</code></pre>
           <div class="accordion-panel"><p>Yes. The public seed node is live at
             <code>15.134.184.136:19333</code> — download the node, start it with
             <code>-addnode=15.134.184.136:19333</code>, and you are on the public chain,
-            which starts from the genesis block on the seed. The <a href="http://15.134.184.136:8080/">live block explorer</a> and downloadable releases are live too.</p></div>
+            which is already past genesis (blocks 1–3 are on it). The <a href="http://15.134.184.136:8080/">live block explorer</a> and downloadable releases are live too.</p></div>
         </div>
 
         <div class="accordion-item">
@@ -562,9 +562,11 @@ cmake --build build -j$(nproc)</code></pre>
       <a href="#parameters">Parameters</a>
       <a href="#genesis">Genesis</a>
       <a href="#mine">Mine</a>
+      <a href="#wallet">Wallet</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
       <a href="http://15.134.184.136:8080/">Explorer</a>
+      <a href="https://github.com/evcninc/eternal-bitcoin" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
     <dl class="footer-facts">
       <div><dt>Genesis</dt><dd>21 December 2026</dd></div>
