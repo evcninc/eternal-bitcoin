@@ -22,6 +22,7 @@
       <a href="#genesis">Genesis</a>
       <a href="#mine">Mine</a>
       <a href="#wallet">Wallet</a>
+      <a href="#evm">wEBTC · Base</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#faq">FAQ</a>
       <a href="http://15.134.184.136:8080/">Explorer</a>
@@ -395,6 +396,52 @@ sha256sum -c SHA256SUMS</code></pre>
     </div>
   </section>
 
+<!-- ============ EVM / wEBTC ON BASE (PLANNED) ============ -->
+  <section id="evm" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">EVM side · Planned</p>
+        <h2>One coin, two networks:<br class="br-desktop"/> EBTC at home, wEBTC on Base.</h2>
+        <p class="section-lede">Eternal Bitcoin keeps its own proof-of-work chain as the source of
+          truth. The planned EVM side is <strong>wEBTC</strong> — a wrapped ERC-20 version of EBTC
+          on <strong>Base</strong>, so EBTC can be held in EVM wallets and used in Base apps
+          without changing the native chain or its 21 million supply cap.</p>
+      </div>
+
+      <div class="param-cards reveal">
+        <article class="param-card">
+          <span class="param-icon" aria-hidden="true">1:1</span>
+          <h3>Backed one to one</h3>
+          <p>Every wEBTC on Base is minted only against EBTC locked on the native chain.
+            1 EBTC locked = 1 wEBTC minted. No extra supply is created.</p>
+        </article>
+        <article class="param-card">
+          <span class="param-icon" aria-hidden="true">⇄</span>
+          <h3>Bridge both ways</h3>
+          <p>Lock native EBTC to receive wEBTC on Base. Burn wEBTC on Base to unlock the
+            same amount of native EBTC back to your <code>ebtc1q…</code> wallet.</p>
+        </article>
+        <article class="param-card">
+          <span class="param-icon" aria-hidden="true">B</span>
+          <h3>Base, the EVM network</h3>
+          <p>wEBTC lives on Base as a standard ERC-20: EVM wallet addresses, fast transfers,
+            and compatibility with Base applications.</p>
+        </article>
+        <article class="param-card">
+          <span class="param-icon" aria-hidden="true">⛏</span>
+          <h3>Mining stays native</h3>
+          <p>New EBTC is still created only by mining on the Eternal Bitcoin chain.
+            wEBTC is never mined and never issued without locked EBTC behind it.</p>
+        </article>
+      </div>
+
+      <p class="callout reveal"><strong>Honest status: wEBTC is not live yet.</strong>
+        There is no wEBTC contract on Base and no bridge to use today — this section describes
+        the planned design. Do not buy any token calling itself wEBTC until the official
+        contract address is published here.</p>
+    </div>
+  </section>
+
   <!-- ============ ROADMAP ============ -->
   <section id="roadmap" class="section section-alt">
     <div class="container">
@@ -445,6 +492,14 @@ sha256sum -c SHA256SUMS</code></pre>
           <div class="timeline-card">
             <div class="timeline-top"><h3>Downloadable releases</h3><span class="badge badge-done">Live</span></div>
             <p>Prebuilt Linux node release on GitHub; Windows and macOS builds are planned.</p>
+          </div>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <div class="timeline-top"><h3>wEBTC on Base (EVM)</h3><span class="badge badge-next">Planned</span></div>
+            <p>Wrapped EBTC as an ERC-20 on Base, minted 1:1 against EBTC locked on the native
+              chain and burned to unlock it. Not live yet — no contract, no bridge.</p>
           </div>
         </li>
       </ol>
@@ -534,6 +589,14 @@ sha256sum -c SHA256SUMS</code></pre>
             directory and run <code>loadwallet</code>, or import a single address with
             <code>importprivkey</code>. Never share your wallet file or private keys —
             whoever holds them controls the EBTC.</p></div>
+        </div>
+        <div class="accordion-item">
+          <h3><button class="accordion-btn" type="button" aria-expanded="false">What is wEBTC on Base?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
+          <div class="accordion-panel"><p>wEBTC is the planned wrapped version of EBTC on Base,
+            the EVM network. Lock 1 EBTC on the native chain and 1 wEBTC (ERC-20) is minted on
+            Base; burn the wEBTC to unlock the native EBTC. It is not live yet — there is no
+            official wEBTC contract or bridge today, and the native chain remains the only
+            place new EBTC is mined.</p></div>
         </div>
       </div>
     </div>
