@@ -396,30 +396,30 @@ sha256sum -c SHA256SUMS</code></pre>
     </div>
   </section>
 
-<!-- ============ EVM / wEBTC ON BASE (PLANNED) ============ -->
+<!-- ============ EVM / wEBTC ON BASE (LIVE) ============ -->
   <section id="evm" class="section">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">EVM side · Planned</p>
+        <p class="eyebrow">EVM side · Live on Base</p>
         <h2>One coin, two networks:<br class="br-desktop"/> EBTC at home, wEBTC on Base.</h2>
         <p class="section-lede">Eternal Bitcoin keeps its own proof-of-work chain as the source of
-          truth. The planned EVM side is <strong>wEBTC</strong> — the Eternal Bitcoin ERC-20
-          on <strong>Base</strong>, so EBTC can be held in EVM wallets and used in Base apps
-          Supply and mechanism are not final yet.</p>
+          truth. The EVM side is <strong>wEBTC</strong> — Wrapped Eternal Bitcoin, the ERC-20
+          on <strong>Base</strong> launched via Clanker, so it can be held in EVM wallets
+          and traded in Base apps.</p>
       </div>
 
       <div class="param-cards reveal">
         <article class="param-card">
           <span class="param-icon" aria-hidden="true">⇄</span>
           <h3>Eternal Bitcoin on Base</h3>
-          <p>wEBTC brings Eternal Bitcoin to Base for DeFi and trading. Its supply and
-            mechanism are not final yet and will be announced here before launch.</p>
+          <p>wEBTC brings Eternal Bitcoin to Base for DeFi and trading, with a fixed
+            supply of 1,000,000,000 wEBTC.</p>
         </article>
         <article class="param-card">
           <span class="param-icon" aria-hidden="true">⇄</span>
-          <h3>Mechanics to be announced</h3>
-          <p>The connection between native EBTC and wEBTC on Base is still being designed.
-            Final mechanics will be published here before anything goes live.</p>
+          <h3>Live via Clanker</h3>
+          <p>wEBTC launched on Base via Clanker. Always verify the official contract
+            address below before trading — any other wEBTC contract is not official.</p>
         </article>
         <article class="param-card">
           <span class="param-icon" aria-hidden="true">B</span>
@@ -435,10 +435,17 @@ sha256sum -c SHA256SUMS</code></pre>
         </article>
       </div>
 
-      <p class="callout reveal"><strong>Honest status: wEBTC is not live yet.</strong>
-        There is no wEBTC contract on Base and no bridge to use today — this section describes
-        the planned design. Do not buy any token calling itself wEBTC until the official
-        contract address is published here.</p>
+      <div class="callout reveal">
+        <p style="margin:0 0 10px"><strong>● Live on Base via Clanker.</strong>
+          Official wEBTC contract address:</p>
+        <p style="margin:0 0 14px;word-break:break-all"><code>0x8277Af838f99601365E1630022B2b1a7c858CCcC</code></p>
+        <p style="margin:0;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-gold btn-sm" type="button"
+            onclick="navigator.clipboard&&navigator.clipboard.writeText('0x8277Af838f99601365E1630022B2b1a7c858CCcC');this.textContent='Copied'">Copy CA</button>
+          <a class="btn btn-ghost btn-sm" href="https://clanker.world/clanker/0x8277Af838f99601365E1630022B2b1a7c858CCcC" target="_blank" rel="noreferrer">Trade on Clanker</a>
+          <a class="btn btn-ghost btn-sm" href="https://basescan.org/token/0x8277Af838f99601365E1630022B2b1a7c858CCcC" target="_blank" rel="noreferrer">View on BaseScan</a>
+        </p>
+      </div>
     </div>
   </section>
 
@@ -497,9 +504,9 @@ sha256sum -c SHA256SUMS</code></pre>
         <li class="timeline-item reveal">
           <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-card">
-            <div class="timeline-top"><h3>wEBTC on Base (EVM)</h3><span class="badge badge-next">Planned</span></div>
-            <p>Eternal Bitcoin as an ERC-20 on Base for DeFi and trading. Supply and mechanism
-              are not final yet. Not live yet — no contract, no bridge.</p>
+            <div class="timeline-top"><h3>wEBTC on Base (EVM)</h3><span class="badge badge-done">Live</span></div>
+            <p>Wrapped Eternal Bitcoin is live on Base via Clanker for DeFi and trading.
+              Official contract: <code>0x8277Af838f99601365E1630022B2b1a7c858CCcC</code></p>
           </div>
         </li>
       </ol>
@@ -592,10 +599,10 @@ sha256sum -c SHA256SUMS</code></pre>
         </div>
         <div class="accordion-item">
           <h3><button class="accordion-btn" type="button" aria-expanded="false">What is wEBTC on Base?<span class="accordion-icon" aria-hidden="true"></span></button></h3>
-          <div class="accordion-panel"><p>wEBTC is the planned Eternal Bitcoin token on Base,
-            the EVM network, for DeFi and trading. Its supply and mechanism are not final yet
-            and will be announced here before launch. It is not live yet — there is no
-            official wEBTC contract or bridge today, and the native chain remains the only
+          <div class="accordion-panel"><p>wEBTC is Wrapped Eternal Bitcoin, live on Base
+            via Clanker for DeFi and trading, with a fixed supply of 1,000,000,000 wEBTC.
+            The official contract address is <code>0x8277Af838f99601365E1630022B2b1a7c858CCcC</code> — verify it before trading,
+            as any other wEBTC contract is not official. The native chain remains the only
             place new EBTC is mined.</p></div>
         </div>
       </div>
